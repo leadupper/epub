@@ -1,0 +1,25 @@
+{
+  "name": "EPUB Studio — 離線電子書書庫與編輯閱讀器",
+  "short_name": "EPUB Studio",
+  "description": "安全、零外連、完全離線可用的本機 EPUB 電子書書庫與編輯閱讀器",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f4f6",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
