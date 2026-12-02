@@ -1,7 +1,7 @@
 {
-  "name": "EPUB Studio — 離線電子書書庫與編輯閱讀器",
+  "name": "EPUB Studio",
   "short_name": "EPUB Studio",
-  "description": "安全、零外連、完全離線可用的本機 EPUB 電子書書庫與編輯閱讀器",
+  "description": "EPUB 電子書書庫與編輯閱讀器",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
