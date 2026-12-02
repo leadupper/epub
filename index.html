@@ -1,1536 +1,3049 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-HK">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Lumina EPUB - EPUB 閱讀器與全功能編輯器</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="application-name" content="EPUB Studio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="EPUB Studio">
+<meta name="theme-color" content="#ffffff" id="meta-theme-color">
+<link rel="icon" type="image/svg+xml" id="app-favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M120 144c0-18 14-32 32-32h84c14 0 20 8 20 20v248c-8-10-20-16-36-16h-68c-18 0-32-14-32-32V144z' fill='%23ffffff'/%3E%3Cpath d='M392 144c0-18-14-32-32-32h-84c-14 0-20 8-20 20v248c8-10 20-16 36-16h68c18 0 32-14 32-32V144z' fill='%23dbeafe'/%3E%3Cpath d='M292 112h44v116l-22-18-22 18V112z' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" id="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" id="pwa-manifest" href="./manifest.json">
+<title>EPUB Studio — 離線電子書書庫與編輯閱讀器</title>
+<style>
+  :root {
+    --bg-app: #f3f4f6;
+    --bg-panel: #ffffff;
+    --bg-book: #fdfbf7;
+    --text-main: #18181b;
+    --text-muted: #71717a;
+    --border-color: #e4e4e7;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.1);
+    --danger: #dc2626;
+    --shadow-book: 0 12px 32px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-popover: 0 12px 36px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.06);
+    --font-reader: "PingFang HK", "Microsoft JhengHei", "Noto Serif TC", Georgia, serif;
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang HK", sans-serif;
+    --reader-font-size: 18px;
+  }
 
-  <!-- 行動裝置標準 Meta 標籤 -->
-  <meta name="theme-color" content="#4f46e5">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Lumina EPUB">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="description" content="EPUB 閱讀器與全功能編輯器">
+  [data-theme="sepia"] {
+    --bg-app: #e7dec8;
+    --bg-panel: #f4ecd8;
+    --bg-book: #fbf5e6;
+    --text-main: #433422;
+    --text-muted: #7c6a53;
+    --border-color: #d8ccb4;
+    --accent: #9a5b13;
+    --accent-hover: #7c470b;
+    --accent-soft: rgba(154, 91, 19, 0.12);
+  }
 
-  <!-- 內聯圖標 (SVG Data URI) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%234f46e5'/%3E%3Cpath d='M48 144A16 16 0 0 1 64 128H152' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' fill='none'/%3E%3Cpath d='M64 48H152V160H64A16 16 0 0 1 48 144V64A16 16 0 0 1 64 48z' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%234f46e5'/%3E%3Cpath d='M48 144A16 16 0 0 1 64 128H152' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' fill='none'/%3E%3Cpath d='M64 48H152V160H64A16 16 0 0 1 48 144V64A16 16 0 0 1 64 48z' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  [data-theme="dark"] {
+    --bg-app: #0f1115;
+    --bg-panel: #181b20;
+    --bg-book: #1c1e24;
+    --text-main: #e4e4e7;
+    --text-muted: #9ca3af;
+    --border-color: #272b33;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.15);
+    --shadow-book: 0 16px 40px rgba(0,0,0,0.55);
+    --shadow-popover: 0 14px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+  }
 
-  <!-- JSZip 函式庫 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-ui);
+    background: var(--bg-app);
+    color: var(--text-main);
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: background 0.25s, color 0.25s;
+    -webkit-font-smoothing: antialiased;
+  }
 
-  <style>
-    :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-light: #e0e7ff;
-      --primary-text: #3730a3;
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-      --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-    }
+  svg.ico {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-    [data-theme="dark"] {
-      --bg-page: #090d16;
-      --bg-surface: #131b2e;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
-      --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-      --primary-light: #1e1b4b;
-      --primary-text: #c7d2fe;
-    }
+  /* 頂部導航欄 */
+  header {
+    height: calc(50px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 12px 0;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 30;
+    flex-shrink: 0;
+    gap: 8px;
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      user-select: none;
-    }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 16px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:hover { background: #f1f5f9; }
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff !important;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .badge {
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      font-weight: 500;
-    }
-    .badge-primary { background: var(--primary-light); color: var(--primary-text); }
+  .btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(128,128,128,0.09); }
+  .btn-ghost { border-color: transparent; }
+  .btn-ghost:hover { background: rgba(128,128,128,0.1); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-danger { color: var(--danger); border-color: rgba(220,38,38,0.28); }
+  .btn-danger:hover { background: rgba(220,38,38,0.08); }
+  .btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(37,99,235,0.35); }
+  .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
+  .btn-icon { width: 32px; height: 32px; padding: 0; }
 
-    /* 頂部導航列 */
-    .navbar {
-      height: 72px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
-    }
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand-subtitle {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+  .mode-switch {
+    display: flex;
+    background: var(--bg-app);
+    padding: 3px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    gap: 2px;
+  }
+  .mode-switch button {
+    border: none;
+    background: transparent;
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+  .mode-switch button.active {
+    background: var(--bg-panel);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
 
-    .view-section { display: none; width: 100%; flex: 1; }
-    .view-section.active { display: flex; flex-direction: column; }
+  .header-actions { display: flex; gap: 6px; align-items: center; }
 
-    /* 書架視圖 */
-    .shelf-container {
-      max-width: 1400px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2.5rem 2rem;
-    }
-    .shelf-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .shelf-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .shelf-subtitle {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    .search-box {
-      position: relative;
-      width: 320px;
-      max-width: 100%;
-    }
-    .search-input {
-      width: 100%;
-      padding: 10px 14px 10px 38px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      border-radius: var(--radius-sm);
-      color: var(--text-main);
-      font-size: 0.875rem;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--primary); }
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+  /* 書庫視圖 (Library View) */
+  #library-view {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background: var(--bg-app);
+  }
+  .library-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .library-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .library-title h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .library-title p { font-size: 13px; color: var(--text-muted); }
+  .library-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 1.75rem;
-    }
-    .book-card {
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .book-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--card-shadow-hover);
-      border-color: #cbd5e1;
-    }
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 18px;
+  }
 
-    .book-cover {
-      width: 100%;
-      aspect-ratio: 1 / 1.38;
-      background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 100%);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 1.25rem;
-      color: #ffffff;
-      overflow: hidden;
-    }
-    .book-cover img {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      object-fit: cover;
-    }
-    .book-cover .cover-lang {
-      font-size: 0.7rem;
-      color: #94a3b8;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      font-weight: 600;
-      z-index: 2;
-    }
-    .book-cover .cover-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.4;
-      margin-top: 0.25rem;
-      z-index: 2;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .book-cover .cover-author {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      font-style: italic;
-      z-index: 2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+  .book-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .book-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  }
+  .book-card.current-book {
+    border: 2px solid var(--accent);
+  }
+  .current-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
 
-    .book-info {
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-    }
-    .book-meta-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .book-meta-author {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .book-progress-wrap {
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-    }
-    .book-progress-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-    .progress-bar-bg {
-      width: 100%;
-      height: 4px;
-      background: var(--border);
-      border-radius: 9999px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 9999px;
-      transition: width 0.3s;
-    }
-    .book-card-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 0.75rem;
-    }
-    .action-icon-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      padding: 4px 6px;
-      border-radius: 4px;
-    }
-    .action-icon-btn:hover { background: var(--border); color: var(--text-main); }
+  .card-cover {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(145deg, #2563eb 0%, #1e3a8a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card-cover-fallback-title {
+    font-family: var(--font-reader);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 
-    /* 閱讀器視圖 */
-    .reader-navbar {
-      height: 56px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.25rem;
-    }
-    .reader-body {
-      flex: 1;
-      display: flex;
-      position: relative;
-      overflow: hidden;
-      touch-action: pan-y;
-    }
-    .reader-scroll-zone {
-      flex: 1;
-      overflow-y: auto;
-      padding: 2.5rem 1.5rem 6rem;
-      display: flex;
-      justify-content: center;
-    }
-    .reading-content {
-      width: 100%;
-      max-width: 760px;
-      line-height: 2;
-      font-size: 1.125rem;
-      user-select: text;
-    }
-    .reading-content img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 1.5rem auto;
-      border-radius: var(--radius-sm);
-    }
+  .card-body {
+    padding: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-footer {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+  }
 
-    .turn-page-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 48px;
-      height: 80px;
-      background: rgba(0,0,0,0.04);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      color: var(--text-muted);
-      transition: all 0.2s;
-      z-index: 10;
-      border-radius: 6px;
-    }
-    .turn-page-btn:hover {
-      background: rgba(0,0,0,0.12);
-      color: var(--text-main);
-    }
-    .turn-page-btn.prev { left: 8px; }
-    .turn-page-btn.next { right: 8px; }
+  /* 主體佈局 (閱讀與編輯器) */
+  .workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
 
-    .reader-footer {
-      height: 44px;
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.5rem;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+  aside {
+    width: 272px;
+    flex-shrink: 0;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    transition: width 0.25s ease, transform 0.25s ease, opacity 0.2s ease;
+    overflow: hidden;
+  }
 
-    /* 編輯器視圖 */
-    .editor-wrapper {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
-    .editor-sidebar {
-      width: 320px;
-      background: var(--bg-surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
-    }
-    .editor-sidebar-tabs {
-      display: flex;
-      border-bottom: 1px solid var(--border);
-    }
-    .editor-tab-btn {
-      flex: 1;
-      padding: 10px;
-      text-align: center;
-      font-size: 0.85rem;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-    }
-    .editor-tab-btn.active {
-      color: var(--primary);
-      border-color: var(--primary);
-      font-weight: 600;
-    }
-    .editor-sidebar-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 1rem;
-    }
-
-    .toc-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 0.5rem;
-      background: var(--bg-surface);
-    }
-    .toc-card.active { border-color: var(--primary); }
-    .toc-card-header {
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-    .toc-card-title {
-      font-size: 0.875rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-      margin-right: 6px;
-    }
-    .toc-card-tools { display: flex; gap: 2px; }
-
-    .editor-main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .editor-toolbar {
-      padding: 8px 1rem;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .editor-content-area {
-      flex: 1;
-      overflow-y: auto;
-      padding: 2.5rem 2rem 5rem;
-      display: flex;
-      justify-content: center;
-      cursor: text;
-    }
-    #wysiwyg-editor {
-      width: 100%;
-      max-width: 760px;
-      min-height: 100%;
-      outline: none;
-      line-height: 2;
-      font-size: 1.1rem;
-      color: var(--text-main);
-      user-select: text;
-    }
-
-    /* 彈窗 */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      backdrop-filter: blur(2px);
-    }
-    .modal-card {
-      background: var(--bg-surface);
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-      width: 440px;
-      max-width: 90%;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
-    }
-
-    /* 拖放覆蓋層 (Drag & Drop Overlay) */
-    .drag-drop-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(79, 70, 229, 0.15);
-      backdrop-filter: blur(5px);
-      border: 3px dashed var(--primary);
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
+  @media (min-width: 769px) {
+    aside.desktop-collapsed {
+      width: 0;
+      border-right: none;
+      opacity: 0;
       pointer-events: none;
     }
-    .drag-drop-overlay.active {
-      display: flex;
-    }
-    .drag-drop-box {
-      background: var(--bg-surface);
-      padding: 2.5rem 3.5rem;
-      border-radius: var(--radius-lg);
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
-      text-align: center;
-      pointer-events: auto;
-      border: 1px solid var(--border);
-    }
+  }
 
-    @media (max-width: 768px) {
-      .navbar { padding: 0 1rem; height: 64px; }
-      .brand-subtitle, .badge-primary { display: none; }
-      .shelf-container { padding: 1.5rem 1rem; }
-      .books-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
-      .turn-page-btn { width: 36px; height: 60px; opacity: 0.6; }
-      .editor-wrapper { flex-direction: column; }
-      .editor-sidebar { width: 100%; height: 260px; border-right: none; border-bottom: 1px solid var(--border); }
-    }
+  .book-meta {
+    padding: 14px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
 
-    #file-import-input, #image-insert-input, #cover-file-input { display: none; }
-  </style>
+  .meta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .meta-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+  }
+
+  .book-meta input[type="text"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-app);
+    color: var(--text-main);
+    font-size: 13px;
+  }
+  .book-meta input[type="text"]:disabled {
+    border-color: transparent;
+    background: transparent;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #book-title-input:disabled {
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .cover-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .cover-thumb {
+    width: 50px;
+    height: 70px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-app);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .cover-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cover-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+  .cover-actions-row { display: flex; gap: 5px; }
+
+  .chapter-header {
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chapter-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 8px;
+    list-style: none;
+  }
+
+  .chapter-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    margin-bottom: 2px;
+    gap: 6px;
+  }
+  .chapter-item:hover { background: rgba(128,128,128,0.08); }
+  .chapter-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .chapter-item.cover-item { border-bottom: 1px dashed var(--border-color); border-radius: 7px 7px 0 0; margin-bottom: 6px; padding-bottom: 10px; }
+  .chapter-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .chapter-controls { display: none; gap: 4px; }
+  .editor-active .chapter-item:not(.cover-item):hover .chapter-controls,
+  .editor-active .chapter-item:not(.cover-item).active .chapter-controls { display: flex; }
+  .icon-btn {
+    background: none; border: none; color: var(--text-muted); cursor: pointer;
+    padding: 2px 4px; border-radius: 4px; font-size: 12px;
+  }
+  .icon-btn:hover { background: rgba(128,128,128,0.2); color: var(--text-main); }
+
+  /* 閱讀器區域 */
+  main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 10px 14px 6px;
+  }
+
+  #reader-view {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .book-stage {
+    width: 100%;
+    max-width: 1080px;
+    flex: 1;
+    min-height: 0;
+    background: var(--bg-book);
+    border-radius: 10px;
+    box-shadow: var(--shadow-book);
+    position: relative;
+    overflow: hidden;
+    perspective: 1800px;
+    border: 1px solid var(--border-color);
+    transition: max-width 0.25s ease, border-radius 0.25s ease;
+  }
+
+  /* 僅於雙頁模式顯示中央書脊陰影 */
+  .book-stage.two-page-mode::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 28px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 50%, rgba(0,0,0,0) 100%);
+    pointer-events: none;
+    z-index: 5;
+  }
+  [data-theme="dark"] .book-stage.two-page-mode::after {
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0) 100%);
+  }
+
+  .page-viewport {
+    width: 100%;
+    height: 100%;
+    padding: 28px 36px;
+    overflow: hidden;
+    position: relative;
+  }
+  .book-stage.compact-padding .page-viewport {
+    padding: 20px 22px;
+  }
+
+  .page-columns {
+    height: 100%;
+    font-family: var(--font-reader);
+    font-size: var(--reader-font-size);
+    line-height: 1.8;
+    column-fill: auto;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .page-columns * {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  .page-columns pre, .page-columns code {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .page-columns h1, .page-columns h2, .page-columns h3 {
+    margin-bottom: 0.8em;
+    line-height: 1.3;
+    break-after: avoid;
+  }
+  .page-columns p { margin-bottom: 1em; text-align: justify; }
+  .page-columns img {
+    max-width: 100%;
+    max-height: 62vh;
+    display: block;
+    margin: 12px auto;
+    border-radius: 4px;
+    break-inside: avoid;
+  }
+
+  .reader-cover-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    column-span: all;
+    break-inside: avoid;
+  }
+  .reader-cover-page img {
+    max-height: 65vh;
+    max-width: 85%;
+    width: auto;
+    object-fit: contain;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    border-radius: 6px;
+    margin: 0;
+  }
+  .reader-cover-title {
+    font-size: 1.45em;
+    font-weight: 700;
+    margin-bottom: 0.2em !important;
+  }
+  .reader-cover-author {
+    font-size: 0.95em;
+    color: var(--text-muted);
+  }
+
+  /* 全螢幕閱讀模式樣式 */
+  .fullscreen-exit-fab {
+    display: none;
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 60;
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+    opacity: 0.88;
+  }
+  .fullscreen-exit-fab:hover { opacity: 1; }
+
+  body.reader-fullscreen header,
+  body.reader-fullscreen aside,
+  body.reader-fullscreen .sidebar-backdrop {
+    display: none !important;
+  }
+  body.reader-fullscreen main {
+    padding: 10px 14px 6px;
+    background: var(--bg-app);
+  }
+  body.reader-fullscreen #reader-view {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-app);
+  }
+  body.reader-fullscreen .book-stage {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 6px;
+  }
+  body.reader-fullscreen .reader-bottom-dock {
+    max-width: 100%;
+  }
+  body.reader-fullscreen .fullscreen-exit-fab {
+    display: inline-flex;
+  }
+
+  /* 3D 揭頁動畫層 */
+  .flip-overlay {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 100%;
+    background: var(--bg-book);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transform-style: preserve-3d;
+  }
+  .book-stage.two-page-mode .flip-overlay { width: 50%; }
+  .flip-overlay.flip-next {
+    right: 0;
+    transform-origin: left center;
+    animation: flipNextAnim 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .flip-overlay.flip-prev {
+    left: 0;
+    transform-origin: right center;
+    animation: flipPrevAnim 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes flipNextAnim {
+    0% { opacity: 0.95; transform: rotateY(0deg); box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
+    50% { opacity: 1; box-shadow: -25px 0 40px rgba(0,0,0,0.25); }
+    100% { opacity: 0; transform: rotateY(-180deg); }
+  }
+  @keyframes flipPrevAnim {
+    0% { opacity: 0.95; transform: rotateY(0deg); box-shadow: 5px 0 15px rgba(0,0,0,0.1); }
+    50% { opacity: 1; box-shadow: 25px 0 40px rgba(0,0,0,0.25); }
+    100% { opacity: 0; transform: rotateY(180deg); }
+  }
+
+  .tap-zone {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 16%;
+    z-index: 6;
+    cursor: pointer;
+  }
+  .tap-left { left: 0; }
+  .tap-right { right: 0; }
+
+  /* 精簡單行底部控制列 + 浮動外觀設定面板 */
+  .reader-bottom-dock {
+    width: 100%;
+    max-width: 1080px;
+    flex-shrink: 0;
+    position: relative;
+    padding-top: 4px;
+  }
+
+  .reader-progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 18px;
+    padding: 0 2px;
+  }
+  .reader-progress-bar-wrap.hidden {
+    display: none;
+  }
+
+  .progress-track-container {
+    flex: 1;
+    position: relative;
+    height: 16px;
+    display: flex;
+    align-items: center;
+  }
+  .progress-track {
+    width: 100%;
+    height: 3px;
+    background: var(--border-color);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+    pointer-events: none;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+  .progress-slider {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reader-footer {
+    height: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0 0;
+    flex-wrap: nowrap;
+  }
+
+  .reader-controls {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .reader-footer-status {
+    display: none;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dock-btn {
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .dock-btn:hover {
+    background: rgba(128,128,128,0.1);
+    color: var(--text-main);
+  }
+  .dock-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(37,99,235,0.25);
+  }
+  .dock-nav-btn {
+    width: 34px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-main);
+  }
+  .dock-nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* 浮動閱讀外觀設定彈窗 (Aa) */
+  .appearance-popover {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    width: 268px;
+    background: var(--bg-panel);
+    border-radius: 12px;
+    box-shadow: var(--shadow-popover);
+    padding: 14px;
+    z-index: 50;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .appearance-popover.open {
+    display: flex;
+  }
+  .pop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pop-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .font-stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-app);
+  }
+  .font-stepper button {
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    width: 36px;
+    height: 28px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .font-stepper button:hover { background: rgba(128,128,128,0.12); }
+  .font-stepper span {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 38px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .theme-swatches {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .theme-swatch {
+    width: 34px;
+    height: 26px;
+    border-radius: 7px;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .theme-swatch:hover { transform: scale(1.05); }
+  .theme-swatch.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .swatch-light { background: #fdfbf7; }
+  .swatch-sepia { background: #f4ecd8; }
+  .swatch-dark { background: #1c1e24; }
+
+  .segmented-mini {
+    display: flex;
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .segmented-mini button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .segmented-mini button.active {
+    background: var(--bg-panel);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* 編輯器區域 */
+  #editor-view {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
+    background: var(--bg-panel);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .editor-toolbar {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    background: var(--bg-app);
+  }
+
+  .editor-title-bar {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .editor-title-bar input {
+    width: 100%;
+    font-size: 20px;
+    font-weight: 700;
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    outline: none;
+  }
+
+  .editor-content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    font-family: var(--font-reader);
+    font-size: 17px;
+    line-height: 1.75;
+    outline: none;
+  }
+  .editor-content img {
+    max-width: 90%;
+    border-radius: 6px;
+    margin: 12px 0;
+    border: 2px solid transparent;
+  }
+  .editor-content img:hover { border-color: var(--accent); }
+
+  /* 頁內確認彈窗 */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 120;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .modal-msg { font-size: 14px; line-height: 1.5; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  
+  /* 拖放匯入覆蓋層 */
+  .drop-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    pointer-events: none;
+  }
+  .drop-overlay.active { display: flex; }
+  .drop-card {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 2px dashed var(--accent);
+    border-radius: 16px;
+    padding: 36px 44px;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 380px;
+    width: 100%;
+  }
+  .drop-card svg {
+    width: 40px;
+    height: 40px;
+    color: var(--accent);
+  }
+  .drop-title { font-size: 17px; font-weight: 700; }
+  .drop-sub { font-size: 13px; color: var(--text-muted); }
+
+  #toast {
+    position: fixed;
+    bottom: 56px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #18181b;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 500;
+    z-index: 100;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 15;
+  }
+
+  .reader-bottom-dock {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #library-view {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+
+  @media (max-width: 768px) {
+    .brand span { display: none; }
+    aside {
+      position: fixed;
+      top: calc(50px + env(safe-area-inset-top)); bottom: 0; left: 0;
+      transform: translateX(-100%);
+    }
+    aside.open { transform: translateX(0); }
+    .sidebar-backdrop.open { display: block; }
+    main { padding: 6px 8px 4px; }
+    body.reader-fullscreen main { padding: 6px; }
+    .page-viewport { padding: 18px 16px; }
+    .header-actions .btn-text { display: none; }
+    #library-view { padding: 14px; }
+    .book-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  }
+</style>
 </head>
 <body>
 
-  <!-- 拖放上傳提示視窗 -->
-  <div class="drag-drop-overlay" id="drag-drop-overlay">
-    <div class="drag-drop-box">
-      <div style="font-size: 3.5rem; margin-bottom: 1rem;">📥</div>
-      <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">放開以匯入 EPUB 書籍</div>
-      <div style="font-size: 0.875rem; color: var(--text-muted); margin-top: 6px;">支援由電腦直接拖放單本或多本電子書</div>
-    </div>
+<header>
+  <div class="brand">
+    <button class="btn btn-icon btn-ghost" id="btn-toggle-sidebar" onclick="toggleSidebar()" title="顯示／收合側邊目錄">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <svg class="ico" style="width:19px;height:19px;color:var(--accent);" viewBox="0 0 24 24">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+    </svg>
+    <span>EPUB Studio</span>
   </div>
 
-  <!-- 頂部全域導航 -->
-  <header class="navbar">
-    <div class="brand-wrap" onclick="showShelfView()">
-      <div class="brand-logo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+  <div class="mode-switch">
+    <button id="btn-mode-library" class="active" onclick="switchMode('library')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>書庫</span>
+    </button>
+    <button id="btn-mode-read" onclick="switchMode('read')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>閱讀</span>
+    </button>
+    <button id="btn-mode-edit" onclick="switchMode('edit')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>編輯</span>
+    </button>
+  </div>
+
+  <div class="header-actions">
+    <input type="file" id="epub-upload" accept=".epub" multiple style="display:none" onchange="handleEpubUpload(event)">
+    <button class="btn" onclick="document.getElementById('epub-upload').click()" title="匯入本機 EPUB 到書庫">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span class="btn-text">匯入</span>
+    </button>
+    <button class="btn btn-primary" onclick="exportEpub()" title="匯出目前書籍為 EPUB 檔案">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span class="btn-text">匯出</span>
+    </button>
+  </div>
+</header>
+
+<!-- 離線本機書庫視圖 -->
+<div id="library-view">
+  <div class="library-container">
+    <div class="library-header">
+      <div class="library-title">
+        <h2>我的離線本機書庫</h2>
+        <p id="library-stats">所有書籍與圖片均儲存於瀏覽器本機 IndexedDB，斷網隨時開啟。</p>
       </div>
-      <div>
-        <div class="brand-title">
-          <span>Lumina EPUB</span>
-          <span class="badge badge-primary">離線</span>
+      <div class="library-actions">
+        <button class="btn" onclick="document.getElementById('epub-upload').click()">匯入 EPUB</button>
+        <button class="btn btn-primary" onclick="createNewBook()">+ 新建電子書</button>
+      </div>
+    </div>
+    <div class="book-grid" id="book-grid"></div>
+  </div>
+</div>
+
+<!-- 閱讀與編輯工作區 -->
+<div class="workspace" id="workspace">
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+  <aside id="sidebar">
+    <div class="book-meta">
+      <div class="meta-field">
+        <span class="meta-label">書名</span>
+        <input type="text" id="book-title-input" value="" placeholder="輸入書名..." disabled oninput="updateBookMeta()">
+      </div>
+      <div class="meta-field">
+        <span class="meta-label">作者</span>
+        <input type="text" id="book-author-input" value="" placeholder="輸入作者..." disabled oninput="updateBookMeta()">
+      </div>
+      <div class="meta-field">
+        <span class="meta-label">封面圖片</span>
+        <div class="cover-box">
+          <div class="cover-thumb" id="cover-thumb">無封面</div>
+          <div class="cover-actions" id="cover-edit-controls" style="display:none;">
+            <input type="file" id="cover-upload" accept="image/*" style="display:none" onchange="handleCoverUpload(event)">
+            <button class="btn btn-sm" onclick="document.getElementById('cover-upload').click()">選擇封面</button>
+            <div class="cover-actions-row">
+              <button class="btn btn-sm btn-danger" style="flex:1; justify-content:center;" onclick="removeCover()">移除</button>
+            </div>
+          </div>
+          <div class="cover-actions" id="cover-read-hint">
+            <span style="font-size:11px; color:var(--text-muted);" id="cover-status-text">尚未設定封面</span>
+          </div>
         </div>
-        <div class="brand-subtitle">EPUB 閱讀器與全功能編輯器</div>
       </div>
     </div>
 
-    <div class="nav-actions">
+    <div class="chapter-header">
+      <span>章節目錄</span>
+      <button class="btn btn-primary btn-sm" id="btn-add-chapter" style="display:none;" onclick="addChapter()">+ 新增</button>
+    </div>
+    <ul class="chapter-list" id="chapter-list"></ul>
+  </aside>
 
-      <button class="btn" onclick="createNewEmptyBook()">📄 新建空書</button>
-      <button class="btn btn-primary" onclick="document.getElementById('file-import-input').click()">
-        <span>⬆️ 匯入書籍</span>
+  <main>
+    <!-- 閱讀模式 -->
+    <div id="reader-view">
+      <button class="btn btn-sm fullscreen-exit-fab" id="btn-exit-fullscreen" onclick="exitFullscreenReader()" title="退出全螢幕 (ESC)">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+        退出全螢幕
       </button>
-      <input type="file" id="file-import-input" accept=".epub" multiple>
-      <button class="btn" onclick="toggleTheme()" title="切換深淺模式">🌗</button>
-    </div>
-  </header>
 
-  <!-- ================= 視圖 1: 書架首頁 (Shelf) ================= -->
-  <section id="view-shelf" class="view-section active">
-    <div class="shelf-container">
-      <div class="shelf-header">
-        <div>
-          <div class="shelf-title">
-            <span>📖 我的書籍收藏</span>
-            <span style="font-size: 1rem; color: var(--text-muted);" id="books-count-tag">(0 本)</span>
-          </div>
-          <div class="shelf-subtitle">全數資料本機離線保存，支援電腦直接拖入書籍</div>
-        </div>
-
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" class="search-input" id="search-input" placeholder="搜尋書名或作者..." oninput="renderShelf()">
+      <div class="book-stage" id="book-stage">
+        <div class="tap-zone tap-left" onclick="prevPage()" title="上一頁"></div>
+        <div class="tap-zone tap-right" onclick="nextPage()" title="下一頁"></div>
+        <div class="flip-overlay" id="flip-overlay"></div>
+        <div class="page-viewport" id="page-viewport">
+          <div class="page-columns" id="page-columns"></div>
         </div>
       </div>
 
-      <div class="books-grid" id="books-grid"></div>
-    </div>
-  </section>
-
-  <!-- ================= 視圖 2: 沉浸式閱讀器 (Reader) ================= -->
-  <section id="view-reader" class="view-section">
-    <div class="reader-navbar">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button class="btn" onclick="showShelfView()">← 返回書庫</button>
-        <span id="reader-book-title" style="font-weight:600; font-size:0.95rem; margin-left:8px;"></span>
-      </div>
-
-      <div style="display:flex; align-items:center; gap:6px;">
-        <button class="btn" onclick="changeFontSize(-1)">A-</button>
-        <button class="btn" onclick="changeFontSize(1)">A+</button>
-        <button class="btn btn-primary" onclick="switchToEditor()">✏️ 編輯本書</button>
-      </div>
-    </div>
-
-    <div class="reader-body" id="reader-touch-zone">
-      <button class="turn-page-btn prev" onclick="navigateChapter(-1)" title="上一章 (←)">‹</button>
-      <button class="turn-page-btn next" onclick="navigateChapter(1)" title="下一章 (→)">›</button>
-
-      <div class="reader-scroll-zone" id="reader-scroll-container">
-        <div class="reading-content" id="reading-content"></div>
-      </div>
-    </div>
-
-    <div class="reader-footer">
-      <span id="reader-chapter-title">章節名稱</span>
-      <span id="reader-page-indicator">第 1 / 1 章</span>
-    </div>
-  </section>
-
-  <!-- ================= 視圖 3: 全功能編輯器 (Editor) ================= -->
-  <section id="view-editor" class="view-section">
-    <div class="reader-navbar">
-      <div style="display:flex; align-items:center; gap:8px;">
-        <button class="btn btn-primary" onclick="switchToReader()">📖 預覽閱讀</button>
-        <button class="btn" onclick="showShelfView()">書庫</button>
-        <span style="font-weight:600; margin-left:8px;" id="editor-book-title-tag"></span>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <button class="btn" onclick="exportCurrentBookEpub()">💾 匯出 EPUB</button>
-      </div>
-    </div>
-
-    <div class="editor-wrapper">
-      <aside class="editor-sidebar">
-        <div class="editor-sidebar-tabs">
-          <button class="editor-tab-btn active" onclick="switchEditorTab('chapters')">章節管理</button>
-          <button class="editor-tab-btn" onclick="switchEditorTab('meta')">封面與資訊</button>
-        </div>
-
-        <div class="editor-sidebar-content" id="editor-tab-chapters">
-          <div style="display:flex; gap:6px; margin-bottom:10px;">
-            <button class="btn btn-primary" style="flex:1;" onclick="insertChapter(-1)">+ 新增章節</button>
-            <button class="btn" onclick="autoGenerateTOCFromContent()" title="掃描內文標題自動命名">⚡ 自動生成目錄</button>
-          </div>
-          <div id="editor-toc-list"></div>
-        </div>
-
-        <div class="editor-sidebar-content" id="editor-tab-meta" style="display:none;">
-          <div style="text-align:center; margin-bottom:1rem;">
-            <img id="meta-cover-preview" style="width:130px; height:180px; object-fit:cover; border-radius:6px; border:1px dashed var(--border); margin-bottom:8px; display:inline-block;" alt="封面預覽">
-            <div>
-              <button class="btn" onclick="document.getElementById('cover-file-input').click()">更換封面圖</button>
-              <input type="file" id="cover-file-input" accept="image/*">
-              <button class="btn" style="color:#ef4444;" onclick="removeCoverImage()">移除</button>
+      <!-- 精簡底部控制列 -->
+      <div class="reader-bottom-dock">
+        <!-- 浮動外觀與排版設定面板 -->
+        <div class="appearance-popover" id="appearance-popover">
+          <div class="pop-row">
+            <span class="pop-label">字體大小</span>
+            <div class="font-stepper">
+              <button onclick="changeFontSize(-2)" title="縮小字體">A-</button>
+              <span id="font-size-label">18px</span>
+              <button onclick="changeFontSize(2)" title="放大字體">A+</button>
             </div>
           </div>
-          <div style="margin-bottom:12px;">
-            <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">書名</label>
-            <input type="text" id="meta-input-title" class="search-input" onchange="syncMetaFields()">
+          <div class="pop-row">
+            <span class="pop-label">閱讀主題</span>
+            <div class="theme-swatches">
+              <button class="theme-swatch swatch-light active" id="swatch-light" onclick="setTheme('light')" title="日間白"></button>
+              <button class="theme-swatch swatch-sepia" id="swatch-sepia" onclick="setTheme('sepia')" title="護眼米黃"></button>
+              <button class="theme-swatch swatch-dark" id="swatch-dark" onclick="setTheme('dark')" title="夜間深色"></button>
+            </div>
           </div>
-          <div style="margin-bottom:12px;">
-            <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">作者</label>
-            <input type="text" id="meta-input-author" class="search-input" onchange="syncMetaFields()">
+          <div class="pop-row">
+            <span class="pop-label">頁面排版</span>
+            <div class="segmented-mini">
+              <button id="seg-single" onclick="setSpreadMode('single')">單頁</button>
+              <button id="seg-double" onclick="setSpreadMode('double')">雙頁</button>
+            </div>
           </div>
-          <div style="margin-bottom:12px;">
-            <label style="font-size:0.8rem; color:var(--text-muted); display:block; margin-bottom:4px;">語言代碼</label>
-            <input type="text" id="meta-input-lang" class="search-input" value="zh-TW" onchange="syncMetaFields()">
+          <div class="pop-row">
+            <span class="pop-label">進度條</span>
+            <button class="btn btn-sm" id="btn-toggle-progress" onclick="toggleProgressBar()">隱藏進度條</button>
           </div>
-        </div>
-      </aside>
-
-      <main class="editor-main">
-        <div class="editor-toolbar">
-          <button class="btn" onclick="execCmd('undo')">↩</button>
-          <button class="btn" onclick="execCmd('redo')">↪</button>
-          <button class="btn" onclick="execCmd('formatBlock', 'h1')">H1</button>
-          <button class="btn" onclick="execCmd('formatBlock', 'h2')">H2</button>
-          <button class="btn" onclick="execCmd('formatBlock', 'p')">內文</button>
-          <button class="btn" onclick="execCmd('bold')"><b>B</b></button>
-          <button class="btn" onclick="execCmd('italic')"><i>I</i></button>
-          <button class="btn" onclick="execCmd('insertUnorderedList')">• 清單</button>
-          <button class="btn" onclick="execCmd('formatBlock', 'blockquote')">“ 引用</button>
-          <button class="btn btn-primary" onclick="triggerInsertImage()">🖼️ 插入圖片</button>
-          <input type="file" id="image-insert-input" accept="image/*">
         </div>
 
-        <div class="editor-content-area" onclick="focusWysiwygEditor(event)">
-          <div id="wysiwyg-editor" contenteditable="true"></div>
+        <!-- 可隱藏閱讀進度條 -->
+        <div class="reader-progress-bar-wrap" id="reader-progress-wrap">
+          <div class="progress-track-container" title="拖曳進度條快速跳頁">
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <input type="range" class="progress-slider" id="progress-slider" min="1" max="1" value="1" oninput="handleProgressScrub(this.value)">
+          </div>
+          <span class="progress-label" id="page-indicator">1/1 章 · 1/1 頁 (100%)</span>
         </div>
-      </main>
+
+        <!-- 單行功能列 -->
+        <div class="reader-footer">
+          <div class="reader-controls">
+            <button class="dock-btn" id="btn-appearance" onclick="toggleAppearancePopover(event)" title="字體、主題與雙頁設定">
+              <span style="font-family:var(--font-reader);font-weight:700;font-size:13.5px;">Aa</span>
+              <span>外觀</span>
+            </button>
+            <button class="dock-btn" id="btn-toggle-fullscreen" onclick="toggleFullscreenReader()" title="全螢幕閱讀">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+          </div>
+
+          <span class="reader-footer-status" id="footer-compact-status"></span>
+
+          <div class="reader-controls">
+            <button class="dock-btn dock-nav-btn" onclick="prevPage()" title="上一頁">
+              <svg class="ico" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="dock-btn dock-nav-btn" onclick="nextPage()" title="下一頁">
+              <svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
 
+    <!-- 編輯模式 -->
+    <div id="editor-view">
+      <div class="editor-toolbar">
+        <button class="btn btn-sm" onclick="execCmd('bold')"><b>B</b></button>
+        <button class="btn btn-sm" onclick="execCmd('italic')"><i>I</i></button>
+        <button class="btn btn-sm" onclick="execCmd('formatBlock', 'H2')">H2 標題</button>
+        <button class="btn btn-sm" onclick="execCmd('formatBlock', 'P')">內文</button>
+        <button class="btn btn-sm" onclick="execCmd('insertUnorderedList')">• 列表</button>
+        <input type="file" id="img-upload" accept="image/*" style="display:none" onchange="insertLocalImage(event)">
+        <button class="btn btn-sm btn-primary" onclick="document.getElementById('img-upload').click()">插入本機圖片</button>
+      </div>
+      <div class="editor-title-bar">
+        <input type="text" id="edit-chapter-title" placeholder="輸入章節標題..." oninput="saveCurrentChapter(true)">
+      </div>
+      <div class="editor-content" id="editor-content" contenteditable="true" oninput="saveCurrentChapter(false)"></div>
+    </div>
+  </main>
+</div>
 
-  <script>
+<div class="drop-overlay" id="drop-overlay">
+  <div class="drop-card">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    <div class="drop-title">放開以匯入 EPUB 電子書</div>
+    <div class="drop-sub">支援同時拖放多本 .epub 檔案至本機書庫</div>
+  </div>
+</div>
+<div id="toast"></div>
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal-box">
+    <div class="modal-msg" id="confirm-modal-msg"></div>
+    <div class="modal-actions">
+      <button class="btn" id="confirm-modal-cancel">取消</button>
+      <button class="btn btn-danger" id="confirm-modal-ok">確定刪除</button>
+    </div>
+  </div>
+</div>
 
-    /* =========================================================================
-       1. 資料模型與核心狀態 (State & DB)
-       ========================================================================= */
-    let db;
-    let allBooks = [];
-    let currentBook = null;
-    let currentChapterIndex = 0;
-    let fontSize = 18;
-    let savedSelection = null;
-    let isEditorInputBound = false;
+<script>
+/**
+ * 0. 離線安全儲存與 UUID 工具
+ */
+function safeStorageGet(key, fallback = null) {
+  try {
+    const val = localStorage.getItem(key);
+    return val !== null ? val : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
 
-    function initDB() {
-      const req = indexedDB.open("LuminaEpubDB", 5);
-      req.onupgradeneeded = (e) => {
-        db = e.target.result;
-        if (!db.objectStoreNames.contains("books")) {
-          db.createObjectStore("books", { keyPath: "id" });
-        }
-      };
-      req.onsuccess = (e) => {
-        db = e.target.result;
-        loadAllBooksFromDB();
-      };
-    }
+function safeStorageSet(key, val) {
+  try {
+    localStorage.setItem(key, val);
+  } catch (e) {}
+}
 
-    function loadAllBooksFromDB() {
-      const tx = db.transaction("books", "readonly");
-      const store = tx.objectStore("books");
-      const req = store.getAll();
-      req.onsuccess = () => {
-        allBooks = req.result || [];
-        const brokenSample = allBooks.find(b => b.id === "book-sample-1" && (!b.chapters[0] || !b.chapters[0].content));
-        if (allBooks.length === 0 || brokenSample) {
-          seedSampleBooks();
-        } else {
-          renderShelf();
-        }
-      };
-    }
+function safeStorageRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch (e) {}
+}
 
-    function saveBookToDB(book) {
-      if (!db || !book) return;
-      const tx = db.transaction("books", "readwrite");
-      tx.objectStore("books").put(book);
-    }
+function generateUUID() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    const hex = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
 
-    function deleteBookFromDB(bookId, e) {
-      if (e) e.stopPropagation();
-      if (!confirm("確定要刪除這本書嗎？")) return;
-      const tx = db.transaction("books", "readwrite");
-      tx.objectStore("books").delete(bookId);
-      tx.oncomplete = () => {
-        allBooks = allBooks.filter(b => b.id !== bookId);
-        renderShelf();
-      };
-    }
+/**
+ * 1. IndexedDB 離線本機書庫引擎
+ */
+const DB_NAME = 'EpubStudioOfflineDB';
+const DB_VERSION = 1;
+const STORE_BOOKS = 'books';
 
-    function seedSampleBooks() {
-      const sample = {
-        id: "book-sample-1",
-        title: "Lumina EPUB 編輯與出版手冊",
-        creator: "Lumina Studio",
-        language: "zh-TW",
-        progressChapter: 0,
-        coverImage: null,
-        images: {},
-        chapters: [
-          { id: "c1", title: "第一章：歡迎使用 Lumina", content: "<h1>歡迎使用 Lumina EPUB</h1><p>這是一個集成了<b>閱讀</b>與<b>標準出版級編輯</b>的現代化工具。</p><p>本系統已完全支援直接由電腦<b>拖入 .epub 檔案</b></p><p>在電腦端使用鍵盤左右鍵，或在手機端直接左右滑動螢幕即可流暢翻頁。</p>" },
-          { id: "c2", title: "第二章：安全", content: "<h1>安全</h1><p>本軟體支援離線操作，所有資料完全儲存於您的私有本機。</p>" }
-        ]
-      };
-      
-      const idx = allBooks.findIndex(b => b.id === sample.id);
-      if (idx !== -1) allBooks[idx] = sample;
-      else allBooks.unshift(sample);
+let dbInstance = null;
 
-      saveBookToDB(sample);
-      renderShelf();
-    }
-
-    /* =========================================================================
-       2. 書架視圖 (Shelf View)
-       ========================================================================= */
-    function renderShelf() {
-      const grid = document.getElementById("books-grid");
-      const query = (document.getElementById("search-input").value || "").trim().toLowerCase();
-      grid.innerHTML = "";
-
-      const filtered = allBooks.filter(b => 
-        (b.title && b.title.toLowerCase().includes(query)) ||
-        (b.creator && b.creator.toLowerCase().includes(query))
-      );
-
-      document.getElementById("books-count-tag").innerText = `(${filtered.length} 本)`;
-
-      filtered.forEach(book => {
-        const totalChaps = book.chapters ? book.chapters.length : 1;
-        const currentChap = (book.progressChapter || 0) + 1;
-        const percent = Math.min(100, Math.round((currentChap / totalChaps) * 100));
-
-        const card = document.createElement("div");
-        card.className = "book-card";
-        card.onclick = () => openReaderForBook(book.id);
-
-        let coverHtml = '';
-        if (book.coverImage && book.coverImage.data) {
-          const blob = new Blob([book.coverImage.data], { type: book.coverImage.mime });
-          coverHtml = `<img src="${URL.createObjectURL(blob)}" alt="Cover">`;
-        } else {
-          coverHtml = `
-            <div class="cover-lang">${book.language || 'ZH-TW'}</div>
-            <div class="cover-title">${book.title}</div>
-            <div class="cover-author">${book.creator || '佚名'}</div>
-          `;
-        }
-
-        card.innerHTML = `
-          <div class="book-cover">
-            ${coverHtml}
-          </div>
-          <div class="book-info">
-            <div>
-              <div class="book-meta-title" title="${book.title}">${book.title}</div>
-              <div class="book-meta-author">${book.creator || '佚名'}</div>
-            </div>
-            <div class="book-progress-wrap">
-              <div class="book-progress-labels">
-                <span>進度 ${percent}%</span>
-                <span>第 ${currentChap}/${totalChaps} 章</span>
-              </div>
-              <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: ${percent}%;"></div>
-              </div>
-              <div class="book-card-actions">
-                <button class="action-icon-btn" title="匯出此書 EPUB" onclick="exportEpubById('${book.id}', event)">⬇️</button>
-                <button class="action-icon-btn" title="刪除書籍" onclick="deleteBookFromDB('${book.id}', event)">🗑️</button>
-              </div>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function createNewEmptyBook() {
-      const title = prompt("請輸入新書名稱：", "我的新著作");
-      if (!title) return;
-      const newBook = {
-        id: "book-" + Date.now(),
-        title: title.trim(),
-        creator: "佚名",
-        language: "zh-TW",
-        progressChapter: 0,
-        coverImage: null,
-        images: {},
-        chapters: [
-          { id: "chap-1", title: "第一章", content: "<h1>第一章</h1><p>在此撰寫你的第一章內容...</p>" }
-        ]
-      };
-      allBooks.unshift(newBook);
-      saveBookToDB(newBook);
-      renderShelf();
-      openReaderForBook(newBook.id);
-    }
-
-    /* =========================================================================
-       3. 閱讀模式
-       ========================================================================= */
-    function openReaderForBook(bookId) {
-      currentBook = allBooks.find(b => b.id === bookId);
-      if (!currentBook) return;
-      currentChapterIndex = currentBook.progressChapter || 0;
-      switchView("reader");
-      renderCurrentReadingChapter();
-    }
-
-    function renderCurrentReadingChapter() {
-      if (!currentBook || !currentBook.chapters) return;
-      if (currentChapterIndex < 0) currentChapterIndex = 0;
-      if (currentChapterIndex >= currentBook.chapters.length) {
-        currentChapterIndex = currentBook.chapters.length - 1;
+function openLibraryDB() {
+  return new Promise((resolve, reject) => {
+    if (dbInstance) return resolve(dbInstance);
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_BOOKS)) {
+        db.createObjectStore(STORE_BOOKS, { keyPath: 'id' });
       }
+    };
+    req.onsuccess = (e) => {
+      dbInstance = e.target.result;
+      resolve(dbInstance);
+    };
+    req.onerror = (e) => reject(e.target.error);
+  });
+}
 
-      currentBook.progressChapter = currentChapterIndex;
-      saveBookToDB(currentBook);
+async function dbGetAllBooks() {
+  const db = await openLibraryDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_BOOKS, 'readonly');
+    const req = tx.objectStore(STORE_BOOKS).getAll();
+    req.onsuccess = () => {
+      const list = req.result || [];
+      list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      resolve(list);
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
 
-      const chap = currentBook.chapters[currentChapterIndex];
-      document.getElementById("reader-book-title").innerText = currentBook.title;
-      document.getElementById("reader-chapter-title").innerText = chap ? chap.title : "";
-      document.getElementById("reader-page-indicator").innerText = `第 ${currentChapterIndex + 1} / ${currentBook.chapters.length} 章`;
+async function dbGetBook(id) {
+  const db = await openLibraryDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_BOOKS, 'readonly');
+    const req = tx.objectStore(STORE_BOOKS).get(id);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
 
-      const contentEl = document.getElementById("reading-content");
-      const rawContent = (chap && chap.content) ? chap.content : "<p>（本章無內容）</p>";
-      contentEl.innerHTML = resolveImageBlobs(rawContent);
-      document.getElementById("reader-scroll-container").scrollTop = 0;
-    }
+async function dbSaveBook(book, touchUpdatedAt = true) {
+  if (touchUpdatedAt) book.updatedAt = Date.now();
+  const db = await openLibraryDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_BOOKS, 'readwrite');
+    tx.objectStore(STORE_BOOKS).put(book);
+    tx.oncomplete = () => resolve(book);
+    tx.onerror = () => reject(tx.error);
+  });
+}
 
-    function navigateChapter(direction) {
-      if (!currentBook) return;
-      const nextIndex = currentChapterIndex + direction;
-      if (nextIndex >= 0 && nextIndex < currentBook.chapters.length) {
-        currentChapterIndex = nextIndex;
-        renderCurrentReadingChapter();
+async function dbDeleteBook(id) {
+  const db = await openLibraryDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_BOOKS, 'readwrite');
+    tx.objectStore(STORE_BOOKS).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function createDefaultGuideBook() {
+  return {
+    id: 'book-default-guide',
+    title: "EPUB Studio 使用指南",
+    author: "離線創作工具",
+    cover: null,
+    updatedAt: Date.now(),
+    readingProgress: { chapterIdx: 0, page: 0 },
+    chapters: [
+      {
+        id: "chap-1",
+        title: "第一章：歡迎使用離線本機書庫",
+        content: `<p>這是一個完全獨立運作、無需任何網路連線的單一檔案電子書書庫、閱讀器與編輯器。</p>
+        <p>點擊頂部的「<b>書庫</b>」，你可以管理多本電子書、新建空白書籍，或一次過匯入多個本機 <code>.epub</code> 檔案永久保存於瀏覽器內。</p>
+        <p>在桌面版或瀏覽器桌面模式下，系統會自動以雙頁並排呈現仿真書本排版；點擊左下角「<b>Aa 外觀</b>」可隨時調整字體大小、主題配色、單雙頁切換與進度條顯示。</p>`
+      },
+      {
+        id: "chap-2",
+        title: "第二章：零外部依賴架構",
+        content: `<p>本工具內建純原生 JavaScript 撰寫的 ZIP 壓縮／解壓縮引擎與 IndexedDB 離線書庫，不依賴任何第三方 CDN，隨時隨地創作與閱讀標準 EPUB 3.0 電子書。</p>`
       }
+    ]
+  };
+}
+
+/**
+ * 2. 應用程式核心狀態與初始化
+ */
+let bookData = null;
+let currentMode = 'read';
+let currentChapterIdx = 0; // -1 代表封面頁
+let currentPage = 0;
+let pendingRestorePage = null;
+let totalPages = 1;
+let fontSize = 18;
+let pageStepWidth = 0;
+let isPseudoFullscreen = false;
+let isProgressVisible = true;
+let spreadPreference = 'auto'; // 'auto' | 'double' | 'single'
+let isDesktopSidebarCollapsed = false;
+
+const saveProgressDebounced = debounce(() => {
+  if (!bookData) return;
+  bookData.readingProgress = {
+    chapterIdx: currentChapterIdx,
+    page: currentPage
+  };
+  dbSaveBook(bookData, false).catch(e => console.error('儲存閱讀進度失敗:', e));
+}, 250);
+
+window.addEventListener('DOMContentLoaded', async () => {
+  await openLibraryDB();
+  let allBooks = await dbGetAllBooks();
+
+  const legacyRaw = safeStorageGet('epub_studio_data');
+  if (legacyRaw && allBooks.length === 0) {
+    try {
+      const parsed = JSON.parse(legacyRaw);
+      const migrated = {
+        id: 'book-' + Date.now(),
+        title: parsed.title || '未命名電子書',
+        author: parsed.author || '離線作者',
+        cover: parsed.cover || null,
+        chapters: parsed.chapters || createDefaultGuideBook().chapters,
+        readingProgress: { chapterIdx: 0, page: 0 },
+        updatedAt: Date.now()
+      };
+      await dbSaveBook(migrated);
+      safeStorageRemove('epub_studio_data');
+      allBooks = [migrated];
+    } catch (e) {}
+  }
+
+  if (allBooks.length === 0) {
+    const starter = createDefaultGuideBook();
+    await dbSaveBook(starter);
+    allBooks = [starter];
+  }
+
+  const savedProgVis = safeStorageGet('epub_studio_progress_visible');
+  if (savedProgVis === 'false') {
+    applyProgressVisibility(false, false);
+  }
+
+  const savedSpread = safeStorageGet('epub_studio_spread_mode', 'auto');
+  if (savedSpread === 'double' || savedSpread === 'single' || savedSpread === 'auto') {
+    spreadPreference = savedSpread;
+  }
+
+  const savedTheme = safeStorageGet('epub_studio_theme', 'light');
+  setTheme(savedTheme, false);
+
+  const savedFont = parseInt(safeStorageGet('epub_studio_font_size', '18'), 10);
+  if (savedFont >= 14 && savedFont <= 28) {
+    fontSize = savedFont;
+    document.documentElement.style.setProperty('--reader-font-size', fontSize + 'px');
+    document.getElementById('font-size-label').textContent = fontSize + 'px';
+  }
+
+  const savedCollapsed = safeStorageGet('epub_studio_sidebar_collapsed');
+  if (savedCollapsed === 'true' && window.innerWidth > 768) {
+    isDesktopSidebarCollapsed = true;
+    document.getElementById('sidebar').classList.add('desktop-collapsed');
+  }
+
+  const lastActiveId = safeStorageGet('epub_studio_active_id');
+  const activeBook = allBooks.find(b => b.id === lastActiveId) || allBooks[0];
+
+  openBookFromLibrary(activeBook, 'library');
+  initPwaAndIcons();
+  setupTouchGestures();
+  setupFullscreenListeners();
+  setupAppearancePopoverClose();
+  setupDragAndDropImport();
+  window.addEventListener('resize', debounce(recalculatePagination, 180));
+  window.addEventListener('keydown', handleKeydown);
+});
+
+function showConfirmModal(msg) {
+  return new Promise((resolve) => {
+    const modal = document.getElementById('confirm-modal');
+    const msgEl = document.getElementById('confirm-modal-msg');
+    const okBtn = document.getElementById('confirm-modal-ok');
+    const cancelBtn = document.getElementById('confirm-modal-cancel');
+    msgEl.textContent = msg;
+    modal.classList.add('open');
+
+    const cleanup = (result) => {
+      modal.classList.remove('open');
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+      modal.onclick = null;
+      resolve(result);
+    };
+    okBtn.onclick = () => cleanup(true);
+    cancelBtn.onclick = () => cleanup(false);
+    modal.onclick = (e) => { if (e.target === modal) cleanup(false); };
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+
+  if (window.innerWidth <= 768) {
+    sidebar.classList.toggle('open');
+    backdrop.classList.toggle('open');
+  } else {
+    isDesktopSidebarCollapsed = !isDesktopSidebarCollapsed;
+    sidebar.classList.toggle('desktop-collapsed', isDesktopSidebarCollapsed);
+    safeStorageSet('epub_studio_sidebar_collapsed', String(isDesktopSidebarCollapsed));
+    setTimeout(recalculatePagination, 270);
+  }
+}
+
+/**
+ * 浮動外觀面板控制
+ */
+function toggleAppearancePopover(e) {
+  if (e) e.stopPropagation();
+  const pop = document.getElementById('appearance-popover');
+  const btn = document.getElementById('btn-appearance');
+  const isOpen = pop.classList.toggle('open');
+  btn.classList.toggle('active', isOpen);
+}
+
+function closeAppearancePopover() {
+  const pop = document.getElementById('appearance-popover');
+  const btn = document.getElementById('btn-appearance');
+  if (pop) pop.classList.remove('open');
+  if (btn) btn.classList.remove('active');
+}
+
+function setupAppearancePopoverClose() {
+  document.addEventListener('click', (e) => {
+    const pop = document.getElementById('appearance-popover');
+    const btn = document.getElementById('btn-appearance');
+    if (!pop || !pop.classList.contains('open')) return;
+    if (!pop.contains(e.target) && !btn.contains(e.target)) {
+      closeAppearancePopover();
     }
+  });
+}
 
-    let touchStartX = 0;
-    let touchStartY = 0;
-    const touchZone = document.getElementById("reader-touch-zone");
+/**
+ * 雙頁／單頁排版切換
+ */
+function isTwoPageActive() {
+  if (spreadPreference === 'double') return true;
+  if (spreadPreference === 'single') return false;
+  return window.innerWidth > 768;
+}
 
-    touchZone.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].clientX;
-      touchStartY = e.changedTouches[0].clientY;
-    }, { passive: true });
+function updateSpreadButtonUI(twoPage) {
+  const segSingle = document.getElementById('seg-single');
+  const segDouble = document.getElementById('seg-double');
+  if (segSingle) segSingle.classList.toggle('active', !twoPage);
+  if (segDouble) segDouble.classList.toggle('active', twoPage);
+}
 
-    touchZone.addEventListener('touchend', (e) => {
-      const diffX = e.changedTouches[0].clientX - touchStartX;
-      const diffY = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(diffX) > 50 && Math.abs(diffY) < 60) {
-        if (diffX < 0) navigateChapter(1);
-        else navigateChapter(-1);
-      }
-    }, { passive: true });
+function setSpreadMode(mode) {
+  spreadPreference = mode;
+  safeStorageSet('epub_studio_spread_mode', spreadPreference);
+  recalculatePagination();
+}
 
-    window.addEventListener('keydown', (e) => {
-      const readerView = document.getElementById("view-reader");
-      if (readerView.classList.contains("active")) {
-        if (e.key === "ArrowRight" || e.key === "PageDown") navigateChapter(1);
-        else if (e.key === "ArrowLeft" || e.key === "PageUp") navigateChapter(-1);
+/**
+ * 可隱藏進度條控制
+ */
+function toggleProgressBar() {
+  applyProgressVisibility(!isProgressVisible, true);
+}
+
+function applyProgressVisibility(visible, recalc = true) {
+  isProgressVisible = visible;
+  safeStorageSet('epub_studio_progress_visible', String(visible));
+  const wrap = document.getElementById('reader-progress-wrap');
+  const btn = document.getElementById('btn-toggle-progress');
+  const compactStatus = document.getElementById('footer-compact-status');
+  if (wrap) wrap.classList.toggle('hidden', !visible);
+  if (btn) btn.textContent = visible ? '隱藏進度條' : '顯示進度條';
+  if (compactStatus) compactStatus.style.display = visible ? 'none' : 'block';
+  if (recalc) setTimeout(recalculatePagination, 30);
+}
+
+function handleProgressScrub(val) {
+  const targetPage = Math.max(0, Math.min(totalPages - 1, parseInt(val, 10) - 1));
+  if (targetPage !== currentPage) {
+    currentPage = targetPage;
+    applyPageTransform(false);
+  }
+}
+
+/**
+ * 全螢幕閱讀模式控制
+ */
+function isAnyFullscreen() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement || isPseudoFullscreen);
+}
+
+function syncFullscreenUI(active) {
+  document.body.classList.toggle('reader-fullscreen', active);
+  const btn = document.getElementById('btn-toggle-fullscreen');
+  if (btn) {
+    btn.classList.toggle('active', active);
+  }
+  setTimeout(recalculatePagination, 60);
+}
+
+async function toggleFullscreenReader() {
+  if (currentMode !== 'read') return;
+  closeAppearancePopover();
+  if (isAnyFullscreen()) {
+    await exitFullscreenReader();
+  } else {
+    await enterFullscreenReader();
+  }
+}
+
+async function enterFullscreenReader() {
+  const target = document.getElementById('reader-view');
+  isPseudoFullscreen = true;
+  syncFullscreenUI(true);
+
+  try {
+    if (target.requestFullscreen) {
+      await target.requestFullscreen();
+    } else if (target.webkitRequestFullscreen) {
+      target.webkitRequestFullscreen();
+    }
+  } catch (err) {}
+}
+
+async function exitFullscreenReader() {
+  isPseudoFullscreen = false;
+  try {
+    if (document.fullscreenElement && document.exitFullscreen) {
+      await document.exitFullscreen();
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  } catch (err) {}
+  syncFullscreenUI(false);
+}
+
+function setupFullscreenListeners() {
+  const onFsChange = () => {
+    const nativeActive = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    if (!nativeActive) {
+      isPseudoFullscreen = false;
+    }
+    syncFullscreenUI(isAnyFullscreen());
+  };
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+}
+
+async function switchMode(mode) {
+  closeAppearancePopover();
+  if (mode !== 'read' && isAnyFullscreen()) {
+    await exitFullscreenReader();
+  }
+
+  currentMode = mode;
+  const isLib = mode === 'library';
+  const isEdit = mode === 'edit';
+
+  document.getElementById('btn-mode-library').classList.toggle('active', isLib);
+  document.getElementById('btn-mode-read').classList.toggle('active', mode === 'read');
+  document.getElementById('btn-mode-edit').classList.toggle('active', isEdit);
+
+  document.getElementById('library-view').style.display = isLib ? 'block' : 'none';
+  document.getElementById('workspace').style.display = isLib ? 'none' : 'flex';
+  document.getElementById('btn-toggle-sidebar').style.display = isLib ? 'none' : '';
+
+  if (isLib) {
+    await renderLibraryView();
+    return;
+  }
+
+  document.getElementById('reader-view').style.display = isEdit ? 'none' : 'flex';
+  document.getElementById('editor-view').style.display = isEdit ? 'flex' : 'none';
+  document.getElementById('btn-add-chapter').style.display = isEdit ? 'inline-flex' : 'none';
+  document.getElementById('workspace').classList.toggle('editor-active', isEdit);
+
+  document.getElementById('book-title-input').disabled = !isEdit;
+  document.getElementById('book-author-input').disabled = !isEdit;
+  document.getElementById('cover-edit-controls').style.display = isEdit ? 'flex' : 'none';
+  document.getElementById('cover-read-hint').style.display = isEdit ? 'none' : 'flex';
+
+  if (isEdit && currentChapterIdx < 0) {
+    currentChapterIdx = 0;
+    loadChapter(0, 0);
+  } else if (!isEdit) {
+    loadChapter(currentChapterIdx, currentPage);
+  }
+}
+
+/**
+ * 3. 書庫管理功能
+ */
+async function renderLibraryView() {
+  const books = await dbGetAllBooks();
+  const grid = document.getElementById('book-grid');
+  const stats = document.getElementById('library-stats');
+  stats.textContent = `本機書庫共有 ${books.length} 本電子書（離線儲存於瀏覽器 IndexedDB）`;
+  grid.innerHTML = '';
+
+  books.forEach(b => {
+    const isCurrent = bookData && b.id === bookData.id;
+    const card = document.createElement('div');
+    card.className = 'book-card' + (isCurrent ? ' current-book' : '');
+
+    const dateStr = b.updatedAt
+      ? new Date(b.updatedAt).toLocaleDateString('zh-HK', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : '';
+
+    const prog = b.readingProgress;
+    const progText = prog
+      ? (prog.chapterIdx === -1 ? ' · 封面' : ` · 讀至第 ${prog.chapterIdx + 1} 章 第 ${prog.page + 1} 頁`)
+      : '';
+
+    const coverHtml = b.cover
+      ? `<img src="${b.cover}" alt="${escapeHtml(b.title)}">`
+      : `<div class="card-cover-fallback-title">${escapeHtml(b.title || '未命名電子書')}</div>`;
+
+    card.innerHTML = `
+      ${isCurrent ? '<span class="current-badge">目前開啟</span>' : ''}
+      <div class="card-cover" onclick="selectBookById('${b.id}', 'read')">
+        ${coverHtml}
+      </div>
+      <div class="card-body">
+        <div class="card-title" title="${escapeHtml(b.title)}">${escapeHtml(b.title || '未命名電子書')}</div>
+        <div class="card-meta">${escapeHtml(b.author || '未知作者')} · ${b.chapters?.length || 0} 章${escapeHtml(progText)}</div>
+        <div class="card-meta" style="font-size:11px;">更新：${dateStr}</div>
+      </div>
+      <div class="card-footer">
+        <button class="btn btn-sm btn-primary" style="flex:1; justify-content:center;" onclick="selectBookById('${b.id}', 'read')" title="開始閱讀">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>閱讀</span>
+        </button>
+        <button class="btn btn-sm btn-icon" style="width:28px;height:28px;" onclick="selectBookById('${b.id}', 'edit')" title="編輯書籍">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+        <button class="btn btn-sm btn-icon" style="width:28px;height:28px;" onclick="duplicateBookById('${b.id}')" title="複製書籍">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button class="btn btn-sm btn-icon btn-danger" style="width:28px;height:28px;" onclick="deleteBookById('${b.id}')" title="刪除書籍">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+async function selectBookById(id, targetMode = 'read') {
+  const book = await dbGetBook(id);
+  if (!book) return;
+  openBookFromLibrary(book, targetMode);
+}
+
+function openBookFromLibrary(book, targetMode = 'read') {
+  if (Array.isArray(book.chapters)) {
+    let changed = false;
+    book.chapters.forEach(ch => {
+      const cleaned = sanitizeHtml(stripDuplicateLeadingHeading(ch.title, ch.content));
+      if (cleaned !== ch.content) {
+        ch.content = cleaned;
+        changed = true;
       }
     });
-
-    /* =========================================================================
-       4. 編輯模式
-       ========================================================================= */
-    function switchToEditor() {
-      if (!currentBook) return;
-      switchView("editor");
-      document.getElementById("editor-book-title-tag").innerText = `編輯中：《${currentBook.title}》`;
-      
-      bindEditorEventsOnce();
-      loadChapterIntoEditor(currentChapterIndex);
-      updateEditorMetaTab();
+    if (changed) {
+      dbSaveBook(book, false).catch(() => {});
     }
+  }
 
-    function switchToReader() {
-      saveEditorCurrentContent();
-      switchView("reader");
-      renderCurrentReadingChapter();
-    }
+  bookData = book;
+  safeStorageSet('epub_studio_active_id', book.id);
 
-    function bindEditorEventsOnce() {
-      if (isEditorInputBound) return;
-      const editor = document.getElementById("wysiwyg-editor");
-      editor.addEventListener("input", () => {
-        saveEditorCurrentContent();
-      });
-      isEditorInputBound = true;
-    }
+  const savedProg = book.readingProgress;
+  const maxChap = Math.max(0, (book.chapters?.length || 1) - 1);
+  const minChap = book.cover ? -1 : 0;
 
-    function focusWysiwygEditor(e) {
-      if (e.target.id === "wysiwyg-editor") return;
-      document.getElementById("wysiwyg-editor").focus();
-    }
+  let startChap = book.cover ? -1 : 0;
+  let startPage = 0;
 
-    function loadChapterIntoEditor(idx) {
-      if (!currentBook || !currentBook.chapters || !currentBook.chapters[idx]) return;
-      currentChapterIndex = idx;
-      const chap = currentBook.chapters[idx];
-      const editor = document.getElementById("wysiwyg-editor");
-      
-      const safeContent = (chap.content && chap.content.trim()) 
-        ? chap.content 
-        : `<h2>${chap.title || '新章節'}</h2><p>在此開始編輯內文...</p>`;
+  if (savedProg && typeof savedProg.chapterIdx === 'number') {
+    startChap = Math.max(minChap, Math.min(maxChap, savedProg.chapterIdx));
+    startPage = Math.max(0, parseInt(savedProg.page, 10) || 0);
+  }
+  if (targetMode === 'edit' && startChap < 0) {
+    startChap = 0;
+    startPage = 0;
+  }
 
-      editor.innerHTML = resolveImageBlobs(safeContent);
-      renderEditorTOC();
-    }
+  currentChapterIdx = startChap;
+  currentPage = startPage;
+  pendingRestorePage = startPage;
 
-    function selectChapterInEditor(newIdx) {
-      if (newIdx === currentChapterIndex) return;
-      saveEditorCurrentContent();
-      loadChapterIntoEditor(newIdx);
-    }
+  renderSidebar();
+  switchMode(targetMode);
+  loadChapter(currentChapterIdx, startPage);
+}
 
-    function saveEditorCurrentContent() {
-      const editorView = document.getElementById("view-editor");
-      if (!editorView || !editorView.classList.contains("active")) return;
-      if (!currentBook || !currentBook.chapters || !currentBook.chapters[currentChapterIndex]) return;
-
-      const editor = document.getElementById("wysiwyg-editor");
-      if (!editor) return;
-
-      const clone = editor.cloneNode(true);
-      clone.querySelectorAll('img').forEach(img => {
-        const epubSrc = img.getAttribute('data-epub-src');
-        if (epubSrc) img.setAttribute('src', epubSrc);
-      });
-
-      currentBook.chapters[currentChapterIndex].content = clone.innerHTML;
-      saveBookToDB(currentBook);
-    }
-
-    function renderEditorTOC() {
-      const list = document.getElementById("editor-toc-list");
-      list.innerHTML = "";
-
-      currentBook.chapters.forEach((chap, idx) => {
-        const card = document.createElement("div");
-        card.className = `toc-card ${idx === currentChapterIndex ? 'active' : ''}`;
-        
-        card.innerHTML = `
-          <div class="toc-card-header" onclick="selectChapterInEditor(${idx})">
-            <span class="toc-card-title">${idx + 1}. ${chap.title}</span>
-            <div class="toc-card-tools">
-              <button class="action-icon-btn" title="改名" onclick="renameChap(${idx}, event)">✏️</button>
-              <button class="action-icon-btn" title="上移" onclick="moveChap(${idx}, -1, event)">🔼</button>
-              <button class="action-icon-btn" title="下移" onclick="moveChap(${idx}, 1, event)">🔽</button>
-              <button class="action-icon-btn" title="插入新章" onclick="insertChapter(${idx}, event)">➕</button>
-              <button class="action-icon-btn" title="刪除" style="color:#ef4444;" onclick="deleteChap(${idx}, event)">🗑️</button>
-            </div>
-          </div>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function renameChap(idx, e) {
-      e.stopPropagation();
-      const newName = prompt("請輸入章節名稱：", currentBook.chapters[idx].title);
-      if (newName && newName.trim()) {
-        currentBook.chapters[idx].title = newName.trim();
-        renderEditorTOC();
-        saveBookToDB(currentBook);
+async function createNewBook() {
+  const newBook = {
+    id: 'book-' + Date.now(),
+    title: '未命名新書',
+    author: '離線作者',
+    cover: null,
+    updatedAt: Date.now(),
+    readingProgress: { chapterIdx: 0, page: 0 },
+    chapters: [
+      {
+        id: 'chap-' + Date.now(),
+        title: '第一章：開始創作',
+        content: '<p>在此輸入你的故事或文章內容...</p>'
       }
-    }
+    ]
+  };
+  await dbSaveBook(newBook);
+  openBookFromLibrary(newBook, 'edit');
+  showToast('已建立新電子書並進入編輯模式');
+}
 
-    function insertChapter(afterIdx, e) {
-      if (e) e.stopPropagation();
-      saveEditorCurrentContent();
-      const title = prompt("請輸入新章節名稱：", `第 ${currentBook.chapters.length + 1} 章`);
-      if (!title) return;
-      const newChap = { id: "chap-" + Date.now(), title: title.trim(), content: `<h2>${title.trim()}</h2><p>編輯內文...</p>` };
-      if (afterIdx === -1 || afterIdx >= currentBook.chapters.length - 1) {
-        currentBook.chapters.push(newChap);
-        loadChapterIntoEditor(currentBook.chapters.length - 1);
-      } else {
-        currentBook.chapters.splice(afterIdx + 1, 0, newChap);
-        loadChapterIntoEditor(afterIdx + 1);
-      }
-      saveBookToDB(currentBook);
-    }
+async function duplicateBookById(id) {
+  const orig = await dbGetBook(id);
+  if (!orig) return;
+  const copy = JSON.parse(JSON.stringify(orig));
+  copy.id = 'book-' + Date.now();
+  copy.title = (orig.title || '未命名') + ' (副本)';
+  await dbSaveBook(copy);
+  await renderLibraryView();
+  showToast('已複製書籍');
+}
 
-    function deleteChap(idx, e) {
-      e.stopPropagation();
-      if (currentBook.chapters.length <= 1) return alert("書籍至少需要保留一個章節！");
-      if (confirm(`確定要刪除「${currentBook.chapters[idx].title}」？`)) {
-        currentBook.chapters.splice(idx, 1);
-        const nextIdx = Math.max(0, idx - 1);
-        loadChapterIntoEditor(nextIdx);
-        saveBookToDB(currentBook);
-      }
-    }
+async function deleteBookById(id) {
+  const books = await dbGetAllBooks();
+  const target = books.find(b => b.id === id);
+  if (!target) return;
+  if (!(await showConfirmModal(`確定要從本機書庫永久刪除《${target.title}》嗎？`))) return;
 
-    function moveChap(idx, delta, e) {
-      e.stopPropagation();
-      const target = idx + delta;
-      if (target < 0 || target >= currentBook.chapters.length) return;
-      saveEditorCurrentContent();
-      const item = currentBook.chapters.splice(idx, 1)[0];
-      currentBook.chapters.splice(target, 0, item);
-      loadChapterIntoEditor(target);
-      saveBookToDB(currentBook);
-    }
+  await dbDeleteBook(id);
+  const remaining = await dbGetAllBooks();
 
-    function autoGenerateTOCFromContent() {
-      if (!confirm("確定要掃描每一章的第一個標題 (H1/H2) 並自動更新目錄名稱？")) return;
-      saveEditorCurrentContent();
-      let count = 0;
-      currentBook.chapters.forEach(chap => {
-        const doc = new DOMParser().parseFromString(`<div>${chap.content}</div>`, 'text/html');
-        const h = doc.querySelector('h1, h2, h3');
-        if (h && h.innerText.trim()) {
-          chap.title = h.innerText.trim();
-          count++;
+  if (remaining.length === 0) {
+    const starter = createDefaultGuideBook();
+    await dbSaveBook(starter);
+    remaining.push(starter);
+  }
+
+  if (bookData && bookData.id === id) {
+    openBookFromLibrary(remaining[0], 'read');
+  }
+
+  await renderLibraryView();
+  showToast('已從書庫刪除書籍');
+}
+
+function persistCurrentBook() {
+  if (!bookData) return;
+  dbSaveBook(bookData).catch(e => console.error('儲存失敗:', e));
+}
+
+function setTheme(theme, save = true) {
+  const valid = (theme === 'sepia' || theme === 'dark') ? theme : 'light';
+  document.documentElement.setAttribute('data-theme', valid);
+  if (save) safeStorageSet('epub_studio_theme', valid);
+  const themeColors = { light: '#ffffff', sepia: '#f4ecd8', dark: '#181b20' };
+  const metaTc = document.getElementById('meta-theme-color');
+  if (metaTc) metaTc.setAttribute('content', themeColors[valid]);
+  ['light', 'sepia', 'dark'].forEach(t => {
+    const el = document.getElementById('swatch-' + t);
+    if (el) el.classList.toggle('active', t === valid);
+  });
+}
+
+function changeFontSize(delta) {
+  fontSize = Math.max(14, Math.min(28, fontSize + delta));
+  document.documentElement.style.setProperty('--reader-font-size', fontSize + 'px');
+  document.getElementById('font-size-label').textContent = fontSize + 'px';
+  safeStorageSet('epub_studio_font_size', String(fontSize));
+  recalculatePagination();
+}
+
+/**
+ * 4. 書籍資訊、封面與章節管理
+ */
+function renderCoverPreview() {
+  const thumb = document.getElementById('cover-thumb');
+  const statusText = document.getElementById('cover-status-text');
+  if (bookData.cover) {
+    thumb.innerHTML = `<img src="${bookData.cover}" alt="封面">`;
+    statusText.textContent = '已設定封面（閱讀首頁顯示）';
+  } else {
+    thumb.innerHTML = '無封面';
+    statusText.textContent = '尚未設定封面';
+  }
+}
+
+function handleCoverUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    bookData.cover = e.target.result;
+    persistCurrentBook();
+    renderCoverPreview();
+    renderSidebar();
+    if (currentMode === 'read') {
+      loadChapter(-1, 0);
+    }
+    showToast('封面圖片已更新並儲存至書庫');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function removeCover() {
+  if (!bookData.cover) return;
+  bookData.cover = null;
+  persistCurrentBook();
+  renderCoverPreview();
+  renderSidebar();
+  if (currentChapterIdx < 0) {
+    loadChapter(0, 0);
+  } else if (currentMode === 'read') {
+    loadChapter(currentChapterIdx, currentPage);
+  }
+  showToast('已移除封面圖片');
+}
+
+function renderSidebar() {
+  if (!bookData) return;
+  document.getElementById('book-title-input').value = bookData.title;
+  document.getElementById('book-author-input').value = bookData.author;
+  renderCoverPreview();
+
+  const list = document.getElementById('chapter-list');
+  list.innerHTML = '';
+
+  if (bookData.cover) {
+    const coverLi = document.createElement('li');
+    coverLi.className = 'chapter-item cover-item' + (currentChapterIdx === -1 ? ' active' : '');
+    coverLi.onclick = () => {
+      loadChapter(-1, 0);
+      if (window.innerWidth <= 768) toggleSidebar();
+    };
+    coverLi.innerHTML = `<span class="chapter-title-text">封面頁</span>`;
+    list.appendChild(coverLi);
+  }
+
+  bookData.chapters.forEach((chap, idx) => {
+    const li = document.createElement('li');
+    li.className = 'chapter-item' + (idx === currentChapterIdx ? ' active' : '');
+    li.dataset.chapIdx = String(idx);
+    li.onclick = (e) => {
+      if (e.target.closest('.chapter-controls')) return;
+      loadChapter(idx, 0);
+      if (window.innerWidth <= 768) toggleSidebar();
+    };
+
+    li.innerHTML = `
+      <span class="chapter-title-text">${escapeHtml(chap.title || '無標題章節')}</span>
+      <div class="chapter-controls">
+        <button class="icon-btn" title="上移" onclick="moveChapter(${idx}, -1)">↑</button>
+        <button class="icon-btn" title="下移" onclick="moveChapter(${idx}, 1)">↓</button>
+        <button class="icon-btn" style="color:var(--danger)" title="刪除" onclick="deleteChapter(${idx})">✕</button>
+      </div>
+    `;
+    list.appendChild(li);
+  });
+
+  const activeItem = list.querySelector('.chapter-item.active');
+  if (activeItem) {
+    activeItem.scrollIntoView({ block: 'nearest' });
+  }
+}
+
+function normalizeHeadingText(str) {
+  return String(str || '').replace(/[\s\u3000\u00A0]+/g, ' ').trim();
+}
+
+function headingFingerprint(str) {
+  return normalizeHeadingText(str)
+    .replace(/[\s\u3000\u00A0·•・：:．.、,，\-—–_()（）【】\[\]「」『』]/g, '')
+    .toLowerCase();
+}
+
+/**
+ * 遞迴剝除正文最開頭任何與章節標題相同嘅重複標題節點
+ */
+function stripDuplicateLeadingHeading(title, html) {
+  const targetFp = headingFingerprint(title);
+  const raw = String(html || '');
+  if (!targetFp || !raw.trim()) return raw;
+
+  const root = document.createElement('div');
+  root.innerHTML = raw;
+
+  function pruneFirstMatch(container) {
+    while (container.firstChild) {
+      const node = container.firstChild;
+      if (node.nodeType === Node.TEXT_NODE) {
+        const txt = node.textContent;
+        if (!txt.trim()) {
+          node.remove();
+          continue;
         }
-      });
-      renderEditorTOC();
-      saveBookToDB(currentBook);
-      alert(`已成功自動更新 ${count} 個章節名稱！`);
-    }
-
-    function execCmd(cmd, val = null) {
-      document.execCommand(cmd, false, val);
-      saveEditorCurrentContent();
-    }
-
-    function triggerInsertImage() {
-      const sel = window.getSelection();
-      if (sel.rangeCount > 0) savedSelection = sel.getRangeAt(0);
-      document.getElementById("image-insert-input").click();
-    }
-
-    document.getElementById("image-insert-input").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const ext = file.name.split('.').pop() || 'png';
-      const fileName = `img_${Date.now()}.${ext}`;
-      const buf = await file.arrayBuffer();
-
-      if (!currentBook.images) currentBook.images = {};
-      currentBook.images[fileName] = { mime: file.type || 'image/jpeg', data: buf };
-
-      const blobUrl = URL.createObjectURL(new Blob([buf], { type: file.type }));
-      const editor = document.getElementById("wysiwyg-editor");
-      editor.focus();
-      if (savedSelection) {
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(savedSelection);
+        if (headingFingerprint(txt) === targetFp) {
+          node.remove();
+          return true;
+        }
+        return false;
       }
-      document.execCommand('insertHTML', false, `<img src="${blobUrl}" data-epub-src="Images/${fileName}" alt="image"/>`);
-      saveEditorCurrentContent();
-      e.target.value = "";
-    });
-
-    function updateEditorMetaTab() {
-      document.getElementById("meta-input-title").value = currentBook.title || "";
-      document.getElementById("meta-input-author").value = currentBook.creator || "";
-      document.getElementById("meta-input-lang").value = currentBook.language || "zh-TW";
-      const preview = document.getElementById("meta-cover-preview");
-      if (currentBook.coverImage && currentBook.coverImage.data) {
-        preview.src = URL.createObjectURL(new Blob([currentBook.coverImage.data], { type: currentBook.coverImage.mime }));
-      } else {
-        preview.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="130" height="180"><rect width="100%" height="100%" fill="%23e2e8f0"/><text x="50%" y="50%" fill="%2394a3b8" dominant-baseline="middle" text-anchor="middle" font-size="12">未上傳封面</text></svg>';
+      if (node.nodeType !== Node.ELEMENT_NODE) {
+        node.remove();
+        continue;
       }
-    }
-
-    document.getElementById("cover-file-input").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const buf = await file.arrayBuffer();
-      currentBook.coverImage = {
-        filename: "cover." + (file.name.split('.').pop() || 'jpg'),
-        mime: file.type || 'image/jpeg',
-        data: buf
-      };
-      updateEditorMetaTab();
-      saveBookToDB(currentBook);
-      e.target.value = "";
-    });
-
-    function removeCoverImage() {
-      currentBook.coverImage = null;
-      updateEditorMetaTab();
-      saveBookToDB(currentBook);
-    }
-
-    function syncMetaFields() {
-      currentBook.title = document.getElementById("meta-input-title").value.trim();
-      currentBook.creator = document.getElementById("meta-input-author").value.trim();
-      currentBook.language = document.getElementById("meta-input-lang").value.trim();
-      saveBookToDB(currentBook);
-    }
-
-    function switchEditorTab(tab) {
-      document.querySelectorAll('.editor-tab-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
-      document.getElementById("editor-tab-chapters").style.display = tab === 'chapters' ? 'block' : 'none';
-      document.getElementById("editor-tab-meta").style.display = tab === 'meta' ? 'block' : 'none';
-    }
-
-    function resolveImageBlobs(html) {
-      if (!html) return "<p></p>";
-      if (!currentBook || !currentBook.images || Object.keys(currentBook.images).length === 0) return html;
-      try {
-        const doc = new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
-        doc.querySelectorAll('img').forEach(img => {
-          const src = img.getAttribute('src') || '';
-          const fname = src.split('/').pop();
-          if (currentBook.images[fname]) {
-            const blob = new Blob([currentBook.images[fname].data], { type: currentBook.images[fname].mime });
-            img.setAttribute('src', URL.createObjectURL(blob));
-            img.setAttribute('data-epub-src', `Images/${fname}`);
+      if (node.tagName === 'BR') {
+        node.remove();
+        continue;
+      }
+      const elText = normalizeHeadingText(node.textContent);
+      if (!elText && !node.querySelector('img, svg, video, table')) {
+        node.remove();
+        continue;
+      }
+      if (headingFingerprint(elText) === targetFp && elText.length <= 80) {
+        node.remove();
+        return true;
+      }
+      if (node.children.length > 0 && !/^H[1-6]$/.test(node.tagName)) {
+        const removed = pruneFirstMatch(node);
+        if (removed) {
+          if (!normalizeHeadingText(node.textContent) && !node.querySelector('img, svg, video, table')) {
+            node.remove();
           }
-        });
-        return doc.body.firstChild.innerHTML || html;
-      } catch (err) {
-        return html;
-      }
-    }
-
-    /* =========================================================================
-       5. EPUB 核心解析與匯入模組（支援拖放與按鈕選取）
-       ========================================================================= */
-
-    function escapeXml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&apos;');
-    }
-
-    function htmlToValidXhtml(contentHtml, title, bookRef) {
-      const parser = new DOMParser();
-      const htmlDoc = parser.parseFromString(`<body>${contentHtml || ''}</body>`, 'text/html');
-
-      htmlDoc.body.querySelectorAll('img').forEach(img => {
-        const epubSrc = img.getAttribute('data-epub-src');
-        if (epubSrc) {
-          img.setAttribute('src', epubSrc);
-        } else {
-          const src = img.getAttribute('src') || '';
-          if (src.startsWith('blob:') || src.startsWith('data:')) {
-            const foundName = Object.keys(bookRef?.images || {}).find(k => src.includes(k));
-            if (foundName) img.setAttribute('src', `Images/${foundName}`);
-          }
+          return true;
         }
-        if (!img.getAttribute('alt')) img.setAttribute('alt', 'image');
-      });
+      }
+      return false;
+    }
+    return false;
+  }
 
-      const xhtmlDoc = document.implementation.createDocument('http://www.w3.org/1999/xhtml', 'html', null);
-      const htmlEl = xhtmlDoc.documentElement;
+  let guard = 0;
+  while (guard++ < 5 && pruneFirstMatch(root)) {}
+  return root.innerHTML;
+}
 
-      const headEl = xhtmlDoc.createElementNS('http://www.w3.org/1999/xhtml', 'head');
-      const titleEl = xhtmlDoc.createElementNS('http://www.w3.org/1999/xhtml', 'title');
-      titleEl.textContent = title || '';
-      headEl.appendChild(titleEl);
+function composeReaderChapterHtml(title, content) {
+  const cleanTitle = normalizeHeadingText(title);
+  const dedupedContent = stripDuplicateLeadingHeading(cleanTitle, content);
+  if (!cleanTitle) return dedupedContent;
+  return `<h1>${escapeHtml(cleanTitle)}</h1>` + dedupedContent;
+}
 
-      const styleEl = xhtmlDoc.createElementNS('http://www.w3.org/1999/xhtml', 'style');
-      styleEl.textContent = `body{font-family:sans-serif;line-height:1.8;padding:5%;}img{max-width:100%;height:auto;display:block;margin:1.5rem auto;}`;
-      headEl.appendChild(styleEl);
-      htmlEl.appendChild(headEl);
+function loadChapter(idx, targetPage = 0, flipAnimationDir = null) {
+  if (!bookData) return;
+  if (idx === -1 && !bookData.cover) idx = 0;
+  if (idx < -1 || idx >= bookData.chapters.length) return;
+  currentChapterIdx = idx;
+  currentPage = Math.max(0, targetPage);
+  pendingRestorePage = currentPage;
+  renderSidebar();
 
-      const bodyEl = xhtmlDoc.createElementNS('http://www.w3.org/1999/xhtml', 'body');
-      Array.from(htmlDoc.body.childNodes).forEach(node => {
-        bodyEl.appendChild(xhtmlDoc.importNode(node, true));
-      });
-      htmlEl.appendChild(bodyEl);
+  const cols = document.getElementById('page-columns');
 
-      const serializer = new XMLSerializer();
-      return '<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n' + serializer.serializeToString(xhtmlDoc);
+  if (idx === -1) {
+    cols.innerHTML = `
+      <div class="reader-cover-page">
+        <img src="${bookData.cover}" alt="${escapeHtml(bookData.title)}">
+        <div class="reader-cover-title">${escapeHtml(bookData.title || '未命名電子書')}</div>
+        <div class="reader-cover-author">${escapeHtml(bookData.author || '')}</div>
+      </div>`;
+    setTimeout(() => recalculatePagination(flipAnimationDir), 30);
+    return;
+  }
+
+  const chap = bookData.chapters[idx];
+  chap.content = sanitizeHtml(stripDuplicateLeadingHeading(chap.title, chap.content));
+  document.getElementById('edit-chapter-title').value = chap.title;
+  document.getElementById('editor-content').innerHTML = chap.content;
+
+  cols.innerHTML = composeReaderChapterHtml(chap.title, chap.content);
+
+  const imgs = cols.querySelectorAll('img');
+  if (imgs.length > 0) {
+    let loaded = 0;
+    imgs.forEach(img => {
+      if (img.complete) loaded++;
+      else img.onload = img.onerror = () => { loaded++; if (loaded >= imgs.length) recalculatePagination(); };
+    });
+  }
+  setTimeout(() => recalculatePagination(flipAnimationDir), 30);
+}
+
+function updateBookMeta() {
+  bookData.title = document.getElementById('book-title-input').value;
+  bookData.author = document.getElementById('book-author-input').value;
+  persistCurrentBook();
+  if (currentChapterIdx === -1 && currentMode === 'read') {
+    loadChapter(-1, 0);
+  }
+}
+
+function saveCurrentChapter(titleChanged = false) {
+  if (currentChapterIdx < 0) return;
+  const chap = bookData.chapters[currentChapterIdx];
+  if (!chap) return;
+  chap.title = document.getElementById('edit-chapter-title').value;
+  chap.content = sanitizeHtml(stripDuplicateLeadingHeading(chap.title, document.getElementById('editor-content').innerHTML));
+  if (titleChanged) {
+    const activeTitleEl = document.querySelector(`.chapter-item[data-chap-idx="${currentChapterIdx}"] .chapter-title-text`);
+    if (activeTitleEl) {
+      activeTitleEl.textContent = chap.title || '無標題章節';
+    } else {
+      renderSidebar();
+    }
+  }
+  persistCurrentBook();
+}
+
+function addChapter() {
+  const newIdx = bookData.chapters.length + 1;
+  bookData.chapters.push({
+    id: 'chap-' + Date.now(),
+    title: `第 ${newIdx} 章：新章節`,
+    content: '<p>在此輸入章節內容...</p>'
+  });
+  persistCurrentBook();
+  loadChapter(bookData.chapters.length - 1, 0);
+  showToast('已新增章節');
+}
+
+async function deleteChapter(idx) {
+  if (bookData.chapters.length <= 1) {
+    showToast('至少需要保留一個章節');
+    return;
+  }
+  if (!(await showConfirmModal(`確定要刪除「${bookData.chapters[idx].title}」嗎？`))) return;
+  bookData.chapters.splice(idx, 1);
+  if (currentChapterIdx >= bookData.chapters.length) {
+    currentChapterIdx = bookData.chapters.length - 1;
+  }
+  persistCurrentBook();
+  loadChapter(currentChapterIdx, 0);
+  showToast('章節已刪除');
+}
+
+function moveChapter(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= bookData.chapters.length) return;
+  const temp = bookData.chapters[idx];
+  bookData.chapters[idx] = bookData.chapters[target];
+  bookData.chapters[target] = temp;
+  if (currentChapterIdx === idx) currentChapterIdx = target;
+  else if (currentChapterIdx === target) currentChapterIdx = idx;
+  persistCurrentBook();
+  renderSidebar();
+}
+
+function execCmd(cmd, val = null) {
+  document.execCommand(cmd, false, val);
+  saveCurrentChapter(false);
+}
+
+function insertLocalImage(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const editor = document.getElementById('editor-content');
+    editor.focus();
+    const imgHtml = `<img src="${e.target.result}" alt="${escapeHtml(file.name)}"><p><br></p>`;
+    document.execCommand('insertHTML', false, imgHtml);
+    saveCurrentChapter(false);
+    showToast('圖片已成功嵌入並存入書庫');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+/**
+ * 5. 仿真揭頁與進度條分頁引擎（支援桌面雙頁並排）
+ */
+function recalculatePagination(flipAnimationDir = null) {
+  if (currentMode !== 'read') return;
+  const stage = document.getElementById('book-stage');
+  const viewport = document.getElementById('page-viewport');
+  const cols = document.getElementById('page-columns');
+
+  const stageWidth = stage.clientWidth;
+  const twoPage = isTwoPageActive() && stageWidth >= 520;
+  stage.classList.toggle('two-page-mode', twoPage);
+  stage.classList.toggle('compact-padding', twoPage && stageWidth < 760);
+  updateSpreadButtonUI(twoPage);
+
+  const style = getComputedStyle(viewport);
+  const innerWidth = Math.max(
+    180,
+    Math.floor(viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight))
+  );
+
+  let gap;
+  if (twoPage) {
+    const baseGap = innerWidth < 680 ? 36 : 56;
+    gap = ((innerWidth - baseGap) % 2 === 0) ? baseGap : baseGap + 1;
+    const colWidth = (innerWidth - gap) / 2;
+
+    cols.style.width = innerWidth + 'px';
+    cols.style.columnCount = '2';
+    cols.style.columnWidth = colWidth + 'px';
+    cols.style.columnGap = gap + 'px';
+    pageStepWidth = innerWidth + gap;
+  } else {
+    gap = 24;
+    cols.style.width = innerWidth + 'px';
+    cols.style.columnCount = '1';
+    cols.style.columnWidth = innerWidth + 'px';
+    cols.style.columnGap = gap + 'px';
+    pageStepWidth = innerWidth + gap;
+  }
+
+  cols.style.transform = 'translateX(0px)';
+  const totalScrollWidth = cols.scrollWidth;
+  totalPages = Math.max(1, Math.round((totalScrollWidth + gap) / pageStepWidth));
+
+  if (pendingRestorePage !== null) {
+    currentPage = Math.max(0, Math.min(totalPages - 1, pendingRestorePage));
+    pendingRestorePage = null;
+  } else if (currentPage >= totalPages) {
+    currentPage = totalPages - 1;
+  }
+  applyPageTransform(Boolean(flipAnimationDir), flipAnimationDir || 'next');
+}
+
+function applyPageTransform(animate, direction = 'next') {
+  const cols = document.getElementById('page-columns');
+  const overlay = document.getElementById('flip-overlay');
+
+  if (animate) {
+    overlay.className = 'flip-overlay';
+    void overlay.offsetWidth;
+    overlay.classList.add(direction === 'next' ? 'flip-next' : 'flip-prev');
+  }
+
+  const offset = currentPage * pageStepWidth;
+  cols.style.transform = `translateX(-${offset}px)`;
+
+  const pct = totalPages > 1 ? Math.round(((currentPage + 1) / totalPages) * 100) : 100;
+  const fill = document.getElementById('progress-fill');
+  const slider = document.getElementById('progress-slider');
+  if (fill) fill.style.width = pct + '%';
+  if (slider) {
+    slider.max = totalPages;
+    slider.value = currentPage + 1;
+  }
+
+  const secLabel = currentChapterIdx === -1
+    ? '封面'
+    : `${currentChapterIdx + 1}/${bookData.chapters.length} 章`;
+  const textLabel = `${secLabel} · ${currentPage + 1}/${totalPages} 頁 (${pct}%)`;
+  document.getElementById('page-indicator').textContent = textLabel;
+  const compactStatus = document.getElementById('footer-compact-status');
+  if (compactStatus) compactStatus.textContent = textLabel;
+
+  saveProgressDebounced();
+}
+
+function nextPage() {
+  if (currentPage < totalPages - 1) {
+    currentPage++;
+    applyPageTransform(true, 'next');
+  } else if (currentChapterIdx < bookData.chapters.length - 1) {
+    loadChapter(currentChapterIdx + 1, 0, 'next');
+  } else {
+    showToast('已經是最後一頁');
+  }
+}
+
+function prevPage() {
+  if (currentPage > 0) {
+    currentPage--;
+    applyPageTransform(true, 'prev');
+  } else if (currentChapterIdx > (bookData.cover ? -1 : 0)) {
+    const prevIdx = currentChapterIdx - 1;
+    pendingRestorePage = Number.MAX_SAFE_INTEGER;
+    loadChapter(prevIdx, Number.MAX_SAFE_INTEGER, 'prev');
+  } else {
+    showToast('已經是第一頁');
+  }
+}
+
+function handleKeydown(e) {
+  if (currentMode !== 'read') return;
+  const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) {
+    if (e.target.id === 'progress-slider' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      e.preventDefault();
+      e.target.blur();
+    } else {
+      return;
+    }
+  }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') nextPage();
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevPage();
+  if (e.key === 'Escape') {
+    closeAppearancePopover();
+    if (isPseudoFullscreen) exitFullscreenReader();
+  }
+}
+
+function setupTouchGestures() {
+  const stage = document.getElementById('book-stage');
+  let startX = 0, startY = 0;
+  stage.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) nextPage();
+      else prevPage();
+    }
+  }, { passive: true });
+}
+
+/**
+ * 6. 原生零依賴 ZIP 壓縮與解壓縮引擎 (支援 EPUB 3.0)
+ */
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    table[i] = c;
+  }
+  return table;
+})();
+
+function crc32(uint8) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < uint8.length; i++) {
+    crc = CRC_TABLE[(crc ^ uint8[i]) & 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function dataUrlToBytes(dataUrl) {
+  const match = dataUrl.match(/^data:(image\/([a-zA-Z0-9+]+));base64,(.+)$/);
+  if (!match) return null;
+  const mime = match[1];
+  const ext = match[2] === 'jpeg' ? 'jpg' : (match[2] === 'svg+xml' ? 'svg' : match[2]);
+  const binStr = atob(match[3]);
+  const bytes = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+  return { mime, ext, bytes };
+}
+
+function buildZip(files) {
+  const encoder = new TextEncoder();
+  const localChunks = [];
+  const centralChunks = [];
+  let offset = 0;
+
+  for (const file of files) {
+    const nameBytes = encoder.encode(file.name);
+    const data = file.data;
+    const crc = crc32(data);
+
+    const localHeader = new ArrayBuffer(30 + nameBytes.length);
+    const lv = new DataView(localHeader);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0x0021, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    new Uint8Array(localHeader, 30).set(nameBytes);
+
+    localChunks.push(new Uint8Array(localHeader), data);
+
+    const centralHeader = new ArrayBuffer(46 + nameBytes.length);
+    const cv = new DataView(centralHeader);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0x0021, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    new Uint8Array(centralHeader, 46).set(nameBytes);
+
+    centralChunks.push(new Uint8Array(centralHeader));
+    offset += localHeader.byteLength + data.length;
+  }
+
+  const centralSize = centralChunks.reduce((acc, c) => acc + c.length, 0);
+  const eocd = new ArrayBuffer(22);
+  const ev = new DataView(eocd);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  const totalSize = offset + centralSize + 22;
+  const out = new Uint8Array(totalSize);
+  let pos = 0;
+  for (const c of localChunks) { out.set(c, pos); pos += c.length; }
+  for (const c of centralChunks) { out.set(c, pos); pos += c.length; }
+  out.set(new Uint8Array(eocd), pos);
+  return out;
+}
+
+async function readZip(arrayBuffer) {
+  const view = new DataView(arrayBuffer);
+  const bytes = new Uint8Array(arrayBuffer);
+  const decoder = new TextDecoder('utf-8');
+  const fileMap = new Map();
+
+  let eocdOffset = -1;
+  for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset === -1) throw new Error('無效的 EPUB/ZIP 檔案格式');
+
+  const totalEntries = view.getUint16(eocdOffset + 10, true);
+  let cdOffset = view.getUint32(eocdOffset + 16, true);
+
+  for (let i = 0; i < totalEntries; i++) {
+    if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
+    const method = view.getUint16(cdOffset + 10, true);
+    const compSize = view.getUint32(cdOffset + 20, true);
+    const nameLen = view.getUint16(cdOffset + 28, true);
+    const extraLen = view.getUint16(cdOffset + 30, true);
+    const commentLen = view.getUint16(cdOffset + 32, true);
+    const localOffset = view.getUint32(cdOffset + 42, true);
+
+    const fileName = decoder.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+    cdOffset += 46 + nameLen + extraLen + commentLen;
+
+    if (fileName.endsWith('/')) continue;
+
+    const lNameLen = view.getUint16(localOffset + 26, true);
+    const lExtraLen = view.getUint16(localOffset + 28, true);
+    const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+    const compData = bytes.subarray(dataStart, dataStart + compSize);
+
+    if (method === 0) {
+      fileMap.set(fileName, compData);
+    } else if (method === 8) {
+      const ds = new DecompressionStream('deflate-raw');
+      const writer = ds.writable.getWriter();
+      writer.write(compData);
+      writer.close();
+      const resp = new Response(ds.readable);
+      const buf = await resp.arrayBuffer();
+      fileMap.set(fileName, new Uint8Array(buf));
+    }
+  }
+  return fileMap;
+}
+
+/**
+ * 7. EPUB 匯入（支援多檔批量匯入書庫）與匯出
+ */
+async function exportEpub() {
+  if (!bookData) return;
+  showToast('正在打包 EPUB 電子書...');
+  const enc = new TextEncoder();
+  const zipFiles = [];
+  const bookId = 'urn:uuid:' + generateUUID();
+
+  zipFiles.push({ name: 'mimetype', data: enc.encode('application/epub+zip') });
+
+  const containerXml = `<?xml version="1.0" encoding="UTF-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+  <rootfiles>
+    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>
+  </rootfiles>
+</container>`;
+  zipFiles.push({ name: 'META-INF/container.xml', data: enc.encode(containerXml) });
+
+  const manifestItems = [];
+  const spineItems = [];
+  const navPoints = [];
+  let imgCounter = 1;
+  let coverMetaTag = '';
+
+  if (bookData.cover) {
+    const cov = dataUrlToBytes(bookData.cover);
+    if (cov) {
+      const coverHref = `images/cover.${cov.ext}`;
+      zipFiles.push({ name: `OEBPS/${coverHref}`, data: cov.bytes });
+      manifestItems.push(`<item id="cover-image" href="${coverHref}" media-type="${cov.mime}" properties="cover-image"/>`);
+      coverMetaTag = `<meta name="cover" content="cover-image"/>`;
+
+      const coverXhtml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-HK">
+<head>
+  <title>封面</title>
+  <style>
+    body { margin: 0; padding: 0; text-align: center; }
+    img { max-width: 100%; max-height: 100vh; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <img src="${coverHref}" alt="${escapeXml(bookData.title)}"/>
+</body>
+</html>`;
+      zipFiles.push({ name: 'OEBPS/cover.xhtml', data: enc.encode(coverXhtml) });
+      manifestItems.push(`<item id="cover-page" href="cover.xhtml" media-type="application/xhtml+xml"/>`);
+      spineItems.push(`<itemref idref="cover-page" linear="yes"/>`);
+    }
+  }
+
+  bookData.chapters.forEach((chap, index) => {
+    const chapFileName = `chapter_${index + 1}.xhtml`;
+    const chapId = `chap_${index + 1}`;
+    const cleanBodyHtml = stripDuplicateLeadingHeading(chap.title, chap.content);
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(`<div>${cleanBodyHtml}</div>`, 'text/html');
+    const imgs = doc.querySelectorAll('img');
+
+    imgs.forEach(img => {
+      const src = img.getAttribute('src') || '';
+      if (src.startsWith('data:image/')) {
+        const parsedImg = dataUrlToBytes(src);
+        if (parsedImg) {
+          const idxNum = imgCounter++;
+          const imgName = `images/img_${idxNum}.${parsedImg.ext}`;
+          zipFiles.push({ name: `OEBPS/${imgName}`, data: parsedImg.bytes });
+          manifestItems.push(`<item id="img_${idxNum}" href="${imgName}" media-type="${parsedImg.mime}"/>`);
+          img.setAttribute('src', imgName);
+        }
+      }
+    });
+
+    const serializer = new XMLSerializer();
+    let bodyInner = '';
+    doc.body.firstChild.childNodes.forEach(node => {
+      bodyInner += serializer.serializeToString(node);
+    });
+
+    const xhtml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-HK">
+<head>
+  <title>${escapeXml(chap.title)}</title>
+  <style>
+    body { font-family: serif; line-height: 1.8; padding: 5%; }
+    img { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+    h1, h2 { line-height: 1.3; }
+  </style>
+</head>
+<body>
+  <h1>${escapeXml(chap.title)}</h1>
+  ${bodyInner}
+</body>
+</html>`;
+
+    zipFiles.push({ name: `OEBPS/${chapFileName}`, data: enc.encode(xhtml) });
+    manifestItems.push(`<item id="${chapId}" href="${chapFileName}" media-type="application/xhtml+xml"/>`);
+    spineItems.push(`<itemref idref="${chapId}"/>`);
+    navPoints.push(`<li><a href="${chapFileName}">${escapeXml(chap.title)}</a></li>`);
+  });
+
+  const navXhtml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
+<head><title>目錄</title></head>
+<body>
+  <nav epub:type="toc" id="toc">
+    <h1>目錄</h1>
+    <ol>${navPoints.join('\n')}</ol>
+  </nav>
+</body>
+</html>`;
+  zipFiles.push({ name: 'OEBPS/nav.xhtml', data: enc.encode(navXhtml) });
+  manifestItems.push(`<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>`);
+
+  const nowIso = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const opf = `<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="BookId">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="BookId">${bookId}</dc:identifier>
+    <dc:title>${escapeXml(bookData.title || '未命名電子書')}</dc:title>
+    <dc:creator>${escapeXml(bookData.author || '未知作者')}</dc:creator>
+    <dc:language>zh-HK</dc:language>
+    ${coverMetaTag}
+    <meta property="dcterms:modified">${nowIso}</meta>
+  </metadata>
+  <manifest>
+    ${manifestItems.join('\n    ')}
+  </manifest>
+  <spine>
+    ${spineItems.join('\n    ')}
+  </spine>
+</package>`;
+  zipFiles.push({ name: 'OEBPS/content.opf', data: enc.encode(opf) });
+
+  const zipBytes = buildZip(zipFiles);
+  const blob = new Blob([zipBytes], { type: 'application/epub+zip' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${bookData.title || 'ebook'}.epub`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('EPUB 匯出成功！');
+}
+
+function getMimeFromPath(path) {
+  const ext = path.split('.').pop().toLowerCase();
+  if (ext === 'png') return 'image/png';
+  if (ext === 'gif') return 'image/gif';
+  if (ext === 'webp') return 'image/webp';
+  if (ext === 'svg') return 'image/svg+xml';
+  return 'image/jpeg';
+}
+
+function extractAndDeduplicateChapterTitle(chapDoc, fallbackTitle) {
+  let chapTitle = '';
+  const headingEl = chapDoc.querySelector('body h1, body h2, body h3, body h4, body h5, body h6');
+
+  if (headingEl && normalizeHeadingText(headingEl.textContent)) {
+    chapTitle = normalizeHeadingText(headingEl.textContent);
+    headingEl.remove();
+  } else {
+    const candidates = Array.from(chapDoc.body ? chapDoc.body.querySelectorAll('p, div, span, strong, b') : []);
+    const candidate = candidates.find(el => {
+      if (el.children.length > 0 && el.querySelector('p, div, img')) return false;
+      const txt = normalizeHeadingText(el.textContent);
+      return txt.length > 0 && txt.length <= 45;
+    });
+    if (candidate) {
+      chapTitle = normalizeHeadingText(candidate.textContent);
+      candidate.remove();
+    } else {
+      const docTitle = chapDoc.querySelector('title');
+      chapTitle = (docTitle && normalizeHeadingText(docTitle.textContent)) || fallbackTitle;
+    }
+  }
+
+  const rawBody = chapDoc.body ? chapDoc.body.innerHTML : '';
+  const cleanedBody = sanitizeHtml(stripDuplicateLeadingHeading(chapTitle, rawBody));
+  return { chapTitle, cleanedBody };
+}
+
+async function parseEpubFile(file) {
+  const buf = await file.arrayBuffer();
+  const fileMap = await readZip(buf);
+  const dec = new TextDecoder('utf-8');
+  const parser = new DOMParser();
+
+  const containerBytes = fileMap.get('META-INF/container.xml');
+  if (!containerBytes) throw new Error('找不到 container.xml');
+  const containerDoc = parser.parseFromString(dec.decode(containerBytes), 'application/xml');
+  const opfPath = decodeURIComponent(containerDoc.querySelector('rootfile').getAttribute('full-path'));
+  const baseDir = opfPath.includes('/') ? opfPath.substring(0, opfPath.lastIndexOf('/') + 1) : '';
+
+  const opfBytes = fileMap.get(opfPath);
+  const opfDoc = parser.parseFromString(dec.decode(opfBytes), 'application/xml');
+  const title = opfDoc.querySelector('title')?.textContent?.trim() || file.name.replace(/\.epub$/i, '');
+  const author = opfDoc.querySelector('creator')?.textContent?.trim() || '未知作者';
+
+  const manifest = new Map();
+  let coverHref = null;
+  const coverIdFromMeta = opfDoc.querySelector('meta[name="cover"]')?.getAttribute('content');
+
+  opfDoc.querySelectorAll('manifest > item').forEach(item => {
+    const id = item.getAttribute('id');
+    const href = decodeURIComponent(item.getAttribute('href'));
+    const type = item.getAttribute('media-type');
+    const props = item.getAttribute('properties') || '';
+    manifest.set(id, { href, type });
+    if (props.split(/\s+/).includes('cover-image') || (coverIdFromMeta && id === coverIdFromMeta)) {
+      coverHref = href;
+    }
+  });
+
+  let extractedCover = null;
+  if (coverHref) {
+    const covPath = resolvePath(baseDir, coverHref);
+    const covBytes = fileMap.get(covPath);
+    if (covBytes) {
+      extractedCover = `data:${getMimeFromPath(covPath)};base64,${uint8ToBase64(covBytes)}`;
+    }
+  }
+
+  const newChapters = [];
+  const spineRefs = opfDoc.querySelectorAll('spine > itemref');
+
+  for (let i = 0; i < spineRefs.length; i++) {
+    const idref = spineRefs[i].getAttribute('idref');
+    const item = manifest.get(idref);
+    if (!item) continue;
+
+    if (item.href.toLowerCase().includes('cover') && !item.href.toLowerCase().includes('chapter')) {
+      const probeDoc = parser.parseFromString(dec.decode(fileMap.get(resolvePath(baseDir, item.href)) || new Uint8Array()), 'text/html');
+      const textLen = (probeDoc.body?.textContent || '').trim().length;
+      if (textLen < 15 && probeDoc.querySelectorAll('img').length === 1) continue;
     }
 
-    // 通用 EPUB 解析核心
-    async function processEpubFile(file) {
-      try {
-        const zip = await JSZip.loadAsync(file);
-        const containerDoc = new DOMParser().parseFromString(await zip.file("META-INF/container.xml").async("text"), "application/xml");
-        const opfPath = containerDoc.querySelector("rootfile").getAttribute("full-path");
-        const basePath = opfPath.includes("/") ? opfPath.substring(0, opfPath.lastIndexOf("/") + 1) : "";
-        const opfDoc = new DOMParser().parseFromString(await zip.file(opfPath).async("text"), "application/xml");
+    const fullPath = resolvePath(baseDir, item.href);
+    const chapBytes = fileMap.get(fullPath);
+    if (!chapBytes) continue;
 
-        const title = opfDoc.querySelector("title")?.textContent || file.name.replace(/\.epub$/i, '');
-        const creator = opfDoc.querySelector("creator")?.textContent || "佚名";
-        const language = opfDoc.querySelector("language")?.textContent || "zh-TW";
+    const chapDoc = parser.parseFromString(dec.decode(chapBytes), 'text/html');
+    const chapDir = fullPath.includes('/') ? fullPath.substring(0, fullPath.lastIndexOf('/') + 1) : '';
 
-        let coverId = opfDoc.querySelector('meta[name="cover"]')?.getAttribute('content');
-        const manifest = {};
-        const images = {};
-        let coverImage = null;
+    chapDoc.querySelectorAll('img').forEach(img => {
+      const src = img.getAttribute('src');
+      if (src && !src.startsWith('data:') && !src.startsWith('http')) {
+        const imgPath = resolvePath(chapDir, decodeURIComponent(src));
+        const imgBytes = fileMap.get(imgPath);
+        if (imgBytes) {
+          img.setAttribute('src', `data:${getMimeFromPath(imgPath)};base64,${uint8ToBase64(imgBytes)}`);
+        }
+      }
+    });
 
-        for (const item of Array.from(opfDoc.querySelectorAll("manifest > item"))) {
-          const id = item.getAttribute("id");
-          const href = item.getAttribute("href");
-          const media = item.getAttribute("media-type") || "";
-          manifest[id] = href;
+    const { chapTitle, cleanedBody } = extractAndDeduplicateChapterTitle(chapDoc, `第 ${i + 1} 章`);
 
-          if (media.startsWith("image/")) {
-            const imgFile = zip.file(basePath + href);
-            if (imgFile) {
-              const buf = await imgFile.async("arraybuffer");
-              const fname = href.split('/').pop();
-              if (id === coverId || fname.toLowerCase().includes('cover')) {
-                coverImage = { filename: fname, mime: media, data: buf };
-              } else {
-                images[fname] = { mime: media, data: buf };
-              }
+    newChapters.push({
+      id: 'chap-' + i,
+      title: chapTitle,
+      content: cleanedBody
+    });
+  }
+
+  if (newChapters.length === 0) throw new Error('未能讀取任何章節內容');
+
+  return {
+    id: 'book-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+    title,
+    author,
+    cover: extractedCover,
+    chapters: newChapters,
+    readingProgress: { chapterIdx: extractedCover ? -1 : 0, page: 0 },
+    updatedAt: Date.now()
+  };
+}
+
+async function importEpubFiles(files) {
+  const epubFiles = Array.from(files || []).filter(f => f && f.name && f.name.toLowerCase().endsWith('.epub'));
+  if (!epubFiles.length) {
+    if (files && files.length) showToast('請拖放 .epub 格式的電子書檔案');
+    return;
+  }
+  showToast(`正在匯入 ${epubFiles.length} 本 EPUB 書籍...`);
+
+  let lastImported = null;
+  let successCount = 0;
+
+  for (const file of epubFiles) {
+    try {
+      const parsedBook = await parseEpubFile(file);
+      await dbSaveBook(parsedBook);
+      lastImported = parsedBook;
+      successCount++;
+    } catch (err) {
+      console.error(file.name, err);
+      showToast(`《${file.name}》匯入失敗：${err.message}`);
+    }
+  }
+
+  if (lastImported) {
+    if (currentMode === 'library') {
+      await renderLibraryView();
+    } else {
+      openBookFromLibrary(lastImported, 'read');
+    }
+    showToast(`成功匯入 ${successCount} 本書籍至書庫`);
+  }
+}
+
+async function handleEpubUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (!files.length) return;
+  await importEpubFiles(files);
+  event.target.value = '';
+}
+
+function setupDragAndDropImport() {
+  const overlay = document.getElementById('drop-overlay');
+  let dragCounter = 0;
+
+  const hasFiles = (e) => {
+    const types = e.dataTransfer && e.dataTransfer.types;
+    return Boolean(types && Array.from(types).includes('Files'));
+  };
+
+  window.addEventListener('dragenter', (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragCounter++;
+    overlay.classList.add('active');
+  });
+
+  window.addEventListener('dragover', (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+  });
+
+  window.addEventListener('dragleave', (e) => {
+    if (!hasFiles(e)) return;
+    dragCounter = Math.max(0, dragCounter - 1);
+    if (dragCounter === 0) overlay.classList.remove('active');
+  });
+
+  window.addEventListener('drop', async (e) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragCounter = 0;
+    overlay.classList.remove('active');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      await importEpubFiles(e.dataTransfer.files);
+    }
+  });
+}
+
+/**
+ * 8. 輔助工具
+ */
+function resolvePath(base, rel) {
+  const stack = base.split('/').filter(Boolean);
+  const parts = rel.split('/');
+  for (const p of parts) {
+    if (p === '.' || p === '') continue;
+    if (p === '..') stack.pop();
+    else stack.push(p);
+  }
+  return stack.join('/');
+}
+
+function uint8ToBase64(uint8) {
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < uint8.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, uint8.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+
+function escapeXml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
+  }[m]));
+}
+
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
+/**
+ * 9. 安全防護：嚴格 HTML 淨化器 (防範惡意 EPUB XSS)
+ */
+const SAFE_HTML_TAGS = new Set([
+  'P', 'BR', 'DIV', 'SPAN', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6',
+  'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'SUB', 'SUP',
+  'BLOCKQUOTE', 'PRE', 'CODE', 'UL', 'OL', 'LI', 'DL', 'DT', 'DD',
+  'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TH', 'TD', 'CAPTION',
+  'FIGURE', 'FIGCAPTION', 'IMG', 'HR', 'A', 'RUBY', 'RT', 'RP',
+  'SMALL', 'MARK', 'Q', 'CITE', 'ABBR'
+]);
+
+const DROP_CONTENT_TAGS = new Set([
+  'SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'APPLET',
+  'FORM', 'INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'SVG', 'MATH',
+  'BASE', 'META', 'LINK', 'NOSCRIPT', 'TEMPLATE'
+]);
+
+const SAFE_ATTRS = new Set([
+  'class', 'id', 'title', 'alt', 'width', 'height',
+  'colspan', 'rowspan', 'dir', 'lang'
+]);
+
+function isSafeImageDataUrl(val) {
+  return /^data:image\/(png|jpeg|jpg|gif|webp);base64,[a-zA-Z0-9+/=\s]+$/i.test(String(val || '').trim());
+}
+
+function isSafeHref(val) {
+  const s = String(val || '').trim();
+  if (!s) return false;
+  if (s.startsWith('#')) return true;
+  try {
+    const u = new URL(s, 'https://example.invalid');
+    return u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'mailto:';
+  } catch (e) {
+    return false;
+  }
+}
+
+function sanitizeHtml(html) {
+  const raw = String(html || '');
+  if (!raw.trim()) return '';
+  const doc = new DOMParser().parseFromString(`<div>${raw}</div>`, 'text/html');
+  const root = doc.body.firstElementChild;
+  if (!root) return '';
+
+  function cleanNode(node) {
+    const children = Array.from(node.childNodes);
+    for (const child of children) {
+      if (child.nodeType === Node.TEXT_NODE) continue;
+      if (child.nodeType !== Node.ELEMENT_NODE) {
+        child.remove();
+        continue;
+      }
+      const tag = child.tagName.toUpperCase();
+      if (DROP_CONTENT_TAGS.has(tag)) {
+        child.remove();
+        continue;
+      }
+      cleanNode(child);
+      if (!SAFE_HTML_TAGS.has(tag)) {
+        const frag = doc.createDocumentFragment();
+        while (child.firstChild) frag.appendChild(child.firstChild);
+        child.replaceWith(frag);
+        continue;
+      }
+      const attrs = Array.from(child.attributes);
+      for (const attr of attrs) {
+        const name = attr.name.toLowerCase();
+        const val = attr.value;
+        if (name.startsWith('on') || name === 'style' || name === 'srcdoc') {
+          child.removeAttribute(attr.name);
+          continue;
+        }
+        if (tag === 'IMG' && name === 'src') {
+          if (!isSafeImageDataUrl(val)) child.removeAttribute('src');
+          continue;
+        }
+        if (tag === 'A' && name === 'href') {
+          if (isSafeHref(val)) {
+            if (!val.trim().startsWith('#')) {
+              child.setAttribute('target', '_blank');
+              child.setAttribute('rel', 'noopener noreferrer');
             }
+          } else {
+            child.removeAttribute('href');
           }
+          continue;
         }
-
-        const chapters = [];
-        for (const itemRef of Array.from(opfDoc.querySelectorAll("spine > itemref"))) {
-          const href = manifest[itemRef.getAttribute("idref")];
-          if (!href || (href.toLowerCase().includes('cover') && !href.endsWith('.xhtml'))) continue;
-          const chapFile = zip.file(basePath + href);
-          if (chapFile) {
-            const hText = await chapFile.async("text");
-            const doc = new DOMParser().parseFromString(hText, "text/html");
-            chapters.push({
-              id: "chap-" + chapters.length,
-              title: doc.querySelector("title, h1, h2")?.innerText.trim() || `第 ${chapters.length + 1} 章`,
-              content: doc.body ? doc.body.innerHTML : hText
-            });
-          }
-        }
-
-        const newBook = {
-          id: "book-" + Date.now() + "-" + Math.random().toString(36).substring(2, 6),
-          title, creator, language, coverImage, images, chapters,
-          progressChapter: 0
-        };
-        allBooks.unshift(newBook);
-        saveBookToDB(newBook);
-        return { success: true, title, chapters: chapters.length };
-      } catch (err) {
-        console.error("EPUB 解析錯誤：", err);
-        return { success: false, filename: file.name, error: err.message };
-      }
-    }
-
-    // 按鈕點選匯入監聽
-    document.getElementById("file-import-input").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files);
-      if (files.length === 0) return;
-      let count = 0;
-      for (const f of files) {
-        const res = await processEpubFile(f);
-        if (res.success) count++;
-      }
-      renderShelf();
-      alert(`已成功匯入 ${count} 本書籍！`);
-      e.target.value = "";
-    });
-
-    // 電腦直接拖放 (Drag & Drop) 監聽
-    let dragCounter = 0;
-    const dropOverlay = document.getElementById("drag-drop-overlay");
-
-    window.addEventListener("dragenter", (e) => {
-      e.preventDefault();
-      dragCounter++;
-      if (e.dataTransfer && e.dataTransfer.types && Array.from(e.dataTransfer.types).includes("Files")) {
-        dropOverlay.classList.add("active");
-      }
-    });
-
-    window.addEventListener("dragleave", (e) => {
-      e.preventDefault();
-      dragCounter--;
-      if (dragCounter <= 0) {
-        dragCounter = 0;
-        dropOverlay.classList.remove("active");
-      }
-    });
-
-    window.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      e.dataTransfer.dropEffect = "copy";
-    });
-
-    window.addEventListener("drop", async (e) => {
-      e.preventDefault();
-      dragCounter = 0;
-      dropOverlay.classList.remove("active");
-
-      const files = Array.from(e.dataTransfer.files).filter(f => f.name.toLowerCase().endsWith(".epub"));
-      if (files.length === 0) return;
-
-      let imported = 0;
-      for (const f of files) {
-        const res = await processEpubFile(f);
-        if (res.success) imported++;
-      }
-
-      renderShelf();
-      showShelfView();
-      alert(`🎉 拖放完成！已成功匯入 ${imported} 本書籍至書庫。`);
-    });
-
-    /* =========================================================================
-       6. EPUB 匯出與視圖輔助工具
-       ========================================================================= */
-    async function exportEpubById(bookId, e) {
-      if (e) e.stopPropagation();
-      const b = allBooks.find(item => item.id === bookId);
-      if (b) exportEpubProcess(b);
-    }
-
-    function exportCurrentBookEpub() {
-      if (currentBook) {
-        saveEditorCurrentContent();
-        exportEpubProcess(currentBook);
-      }
-    }
-
-    async function exportEpubProcess(book) {
-      const zip = new JSZip();
-      zip.file("mimetype", "application/epub+zip", { compression: "STORE" });
-      zip.folder("META-INF").file("container.xml", `<?xml version="1.0" encoding="utf-8"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`);
-
-      const oebps = zip.folder("OEBPS");
-      const imgFolder = oebps.folder("Images");
-      let manifestXml = '';
-      let spineXml = '';
-
-      if (book.coverImage) {
-        imgFolder.file(book.coverImage.filename, book.coverImage.data);
-        manifestXml += `  <item id="cover-img" href="Images/${escapeXml(book.coverImage.filename)}" media-type="${escapeXml(book.coverImage.mime)}" properties="cover-image"/>\n`;
-        oebps.file("cover.xhtml", `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Cover</title><style>body{margin:0;padding:0;text-align:center;}img{max-width:100%;height:100vh;object-fit:contain;}</style></head><body><div><img src="Images/${escapeXml(book.coverImage.filename)}" alt="Cover"/></div></body></html>`);
-        manifestXml += `  <item id="cover-page" href="cover.xhtml" media-type="application/xhtml+xml"/>\n`;
-        spineXml += `  <itemref idref="cover-page"/>\n`;
-      }
-
-      if (book.images) {
-        let i = 1;
-        for (const [fn, fObj] of Object.entries(book.images)) {
-          imgFolder.file(fn, fObj.data);
-          manifestXml += `  <item id="img_${i++}" href="Images/${escapeXml(fn)}" media-type="${escapeXml(fObj.mime)}"/>\n`;
+        if (!SAFE_ATTRS.has(name)) {
+          child.removeAttribute(attr.name);
         }
       }
-
-      book.chapters.forEach((chap, idx) => {
-        const fn = `chap_${idx + 1}.xhtml`;
-        const cleanXhtml = htmlToValidXhtml(chap.content, chap.title, book);
-        oebps.file(fn, cleanXhtml);
-        manifestXml += `  <item id="c_${idx+1}" href="${fn}" media-type="application/xhtml+xml"/>\n`;
-        spineXml += `  <itemref idref="c_${idx+1}"/>\n`;
-      });
-
-      const navList = book.chapters.map((c, i) => `<li><a href="chap_${i+1}.xhtml">${escapeXml(c.title)}</a></li>`).join('\n      ');
-      oebps.file("nav.xhtml", `<?xml version="1.0" encoding="utf-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>TOC</title></head><body><nav epub:type="toc"><ol>\n      ${navList}\n    </ol></nav></body></html>`);
-      manifestXml += `  <item id="toc" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>\n`;
-
-      oebps.file("content.opf", `<?xml version="1.0" encoding="utf-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="BId">\n<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n  <dc:title>${escapeXml(book.title)}</dc:title>\n  <dc:creator>${escapeXml(book.creator)}</dc:creator>\n  <dc:language>${escapeXml(book.language || 'zh-TW')}</dc:language>\n  <dc:identifier id="BId">urn:uuid:${Date.now()}</dc:identifier>\n  <meta property="dcterms:modified">${new Date().toISOString().replace(/\.[0-9]+Z$/,'Z')}</meta>\n  ${book.coverImage ? '<meta name="cover" content="cover-img"/>':''}\n</metadata>\n<manifest>\n${manifestXml}</manifest>\n<spine>\n${spineXml}</spine>\n</package>`);
-
-      const blob = await zip.generateAsync({ type: "blob", mimeType: "application/epub+zip" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${(book.title || 'book').trim()}.epub`;
-      a.click();
     }
+  }
 
-    function switchView(viewName) {
-      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
-      document.getElementById(`view-${viewName}`).classList.add("active");
-      if (viewName === 'shelf') renderShelf();
-    }
-    function showShelfView() { switchView("shelf"); }
+  cleanNode(root);
+  return root.innerHTML;
+}
 
-    function toggleTheme() {
-      const b = document.body;
-      b.setAttribute("data-theme", b.getAttribute("data-theme") === "light" ? "dark" : "light");
-    }
+/**
+ * 10. PWA 單檔整合引擎 (背景靜默啟用 App 圖示、Manifest 與離線快取)
+ */
+function initPwaAndIcons() {
+  tryRegisterLocalServiceWorker();
+}
 
-    function changeFontSize(delta) {
-      fontSize = Math.max(14, Math.min(32, fontSize + delta));
-      document.getElementById("reading-content").style.fontSize = `${fontSize}px`;
-    }
-
-    // WebDAV 同步
-    function openSyncModal() { document.getElementById("sync-modal").style.display = "flex"; }
-    function closeSyncModal() { document.getElementById("sync-modal").style.display = "none"; }
-
-    async function syncPushWebDAV() {
-      const url = document.getElementById("sync-url").value.trim();
-      const user = document.getElementById("sync-user").value.trim();
-      const pass = document.getElementById("sync-pass").value.trim();
-      if (!url) return alert("請輸入 WebDAV URL");
-
-      try {
-        const payload = JSON.stringify(allBooks);
-        const res = await fetch(url.replace(/\/$/, '') + '/lumina_books_backup.json', {
-          method: 'PUT',
-          headers: {
-            'Authorization': 'Basic ' + btoa(`${user}:${pass}`),
-            'Content-Type': 'application/json'
-          },
-          body: payload
-        });
-        if (res.ok) alert("書庫備份成功同步至雲端！");
-        else alert("同步失敗，狀態碼：" + res.status);
-      } catch (err) { alert("同步錯誤：" + err.message); }
-    }
-
-    async function syncPullWebDAV() {
-      const url = document.getElementById("sync-url").value.trim();
-      const user = document.getElementById("sync-user").value.trim();
-      const pass = document.getElementById("sync-pass").value.trim();
-      if (!url) return alert("請輸入 WebDAV URL");
-
-      try {
-        const res = await fetch(url.replace(/\/$/, '') + '/lumina_books_backup.json', {
-          method: 'GET',
-          headers: { 'Authorization': 'Basic ' + btoa(`${user}:${pass}`) }
-        });
-        if (res.ok) {
-          allBooks = await res.json();
-          const tx = db.transaction("books", "readwrite");
-          allBooks.forEach(b => tx.objectStore("books").put(b));
-          renderShelf();
-          alert("已成功自雲端還原書庫！");
-          closeSyncModal();
-        } else alert("雲端未發現備份檔。");
-      } catch (err) { alert("讀取錯誤：" + err.message); }
-    }
-
-    // 啟動初始化
-    window.addEventListener("DOMContentLoaded", () => {
-      initDB();
-      initPWACapabilities();
-    });
-  </script>
+async function tryRegisterLocalServiceWorker() {
+  const isSecureContextForSw = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!isSecureContextForSw || !('serviceWorker' in navigator)) return;
+  try {
+    await navigator.serviceWorker.register('./sw.js', { scope: './' });
+  } catch (e) {}
+}
+</script>
 </body>
 </html>
