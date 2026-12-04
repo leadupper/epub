@@ -179,13 +179,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 10px;
+    margin-bottom: 12px;
   }
-  .library-title h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-  .library-title p { font-size: 13px; color: var(--text-muted); }
-  .library-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .library-title { min-width: 0; }
+  .library-title h2 { font-size: 18px; font-weight: 700; line-height: 1.25; }
+  .library-title p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .library-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
   .book-grid {
     display: grid;
@@ -963,37 +963,103 @@
   .modal-msg { font-size: 14px; line-height: 1.5; }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-  /* 書庫搜尋列 */
+  /* 書庫極簡搜尋與排序列 */
   .library-toolbar {
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .library-sort-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .sort-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .sort-icon-btn:hover,
+  .sort-icon-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .sort-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 196px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-popover);
+    padding: 6px;
+    z-index: 40;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sort-popover.open { display: flex; }
+  .sort-menu-item {
+    border: none;
+    background: transparent;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    transition: background 0.12s;
+  }
+  .sort-menu-item:hover { background: rgba(128,128,128,0.08); }
+  .sort-menu-item.active { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+  .sort-menu-check { opacity: 0; width: 14px; height: 14px; }
+  .sort-menu-item.active .sort-menu-check { opacity: 1; }
+  .sort-menu-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 4px 6px;
   }
   .search-input-box {
     position: relative;
     display: flex;
     align-items: center;
     flex: 1;
-    min-width: 220px;
-    max-width: 420px;
+    min-width: 0;
   }
   .search-input-box .search-ico {
     position: absolute;
-    left: 12px;
+    left: 10px;
+    width: 14px;
+    height: 14px;
     color: var(--text-muted);
     pointer-events: none;
   }
   .search-input-box input {
     width: 100%;
-    height: 38px;
-    padding: 0 34px 0 36px;
+    height: 36px;
+    padding: 0 28px 0 32px;
     border-radius: 10px;
     border: 1px solid var(--border-color);
     background: var(--bg-panel);
     color: var(--text-main);
-    font-size: 13.5px;
+    font-size: 13px;
     outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
@@ -1293,19 +1359,47 @@
   <div class="library-container">
     <div class="library-header">
       <div class="library-title">
-        <h2>我的離線本機書庫</h2>
-        <p id="library-stats">所有書籍與圖片均儲存於瀏覽器本機 IndexedDB，斷網隨時開啟。</p>
+        <h2>我的書庫</h2>
+        <p id="library-stats">本機離線儲存</p>
       </div>
       <div class="library-actions">
-        <button class="btn" onclick="document.getElementById('epub-upload').click()">匯入 EPUB</button>
-        <button class="btn btn-primary" onclick="createNewBook()">+ 新建電子書</button>
+        <button class="btn btn-sm" onclick="document.getElementById('epub-upload').click()">匯入</button>
+        <button class="btn btn-sm btn-primary" onclick="createNewBook()">+ 新建</button>
       </div>
     </div>
     <div class="library-toolbar">
       <div class="search-input-box">
         <svg class="ico search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="library-search-input" placeholder="搜尋書名、作者或章節標題..." oninput="handleLibrarySearch(this.value)">
+        <input type="search" id="library-search-input" placeholder="搜尋書名、作者、章節..." oninput="handleLibrarySearch(this.value)">
         <button class="search-clear-btn" id="library-search-clear" onclick="clearLibrarySearch()" title="清除搜尋">✕</button>
+      </div>
+      <div class="library-sort-wrap">
+        <button class="sort-icon-btn" id="btn-library-sort" onclick="toggleLibrarySortPopover(event)" title="排列方式">
+          <svg class="ico" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+        </button>
+        <div class="sort-popover" id="library-sort-popover">
+          <button class="sort-menu-item" data-sort="lastOpenedAt" onclick="handleLibrarySortChange('lastOpenedAt')">
+            <span>最近開啟</span>
+            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button class="sort-menu-item" data-sort="createdAt" onclick="handleLibrarySortChange('createdAt')">
+            <span>新增日期</span>
+            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button class="sort-menu-item" data-sort="updatedAt" onclick="handleLibrarySortChange('updatedAt')">
+            <span>最後編輯</span>
+            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button class="sort-menu-item" data-sort="title" onclick="handleLibrarySortChange('title')">
+            <span>書名排列</span>
+            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <div class="sort-menu-divider"></div>
+          <button class="sort-menu-item" id="btn-sort-dir" onclick="toggleLibrarySortDir()">
+            <span id="sort-dir-label">順序：新到舊</span>
+            <svg class="ico" id="sort-dir-ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </button>
+        </div>
       </div>
     </div>
     <div class="book-grid" id="book-grid"></div>
@@ -1627,6 +1721,8 @@ function createDefaultGuideBook() {
     title: "EPUB Studio 使用指南",
     author: "離線創作工具",
     cover: null,
+    createdAt: Date.now(),
+    lastOpenedAt: Date.now(),
     updatedAt: Date.now(),
     readingProgress: { chapterIdx: 0, page: 0 },
     chapters: [
@@ -1720,6 +1816,14 @@ window.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('font-size-label').textContent = fontSize + 'px';
   }
 
+  const savedSortBy = safeStorageGet('epub_studio_lib_sort', 'lastOpenedAt');
+  if (['lastOpenedAt', 'createdAt', 'updatedAt', 'title'].includes(savedSortBy)) {
+    librarySortBy = savedSortBy;
+  }
+  const savedSortDir = safeStorageGet('epub_studio_lib_sort_dir', 'desc');
+  librarySortDir = savedSortDir === 'asc' ? 'asc' : 'desc';
+  syncLibrarySortUI();
+
   const savedCollapsed = safeStorageGet('epub_studio_sidebar_collapsed');
   if (savedCollapsed === 'true' && window.innerWidth > 768) {
     isDesktopSidebarCollapsed = true;
@@ -1805,9 +1909,13 @@ function setupAppearancePopoverClose() {
   document.addEventListener('click', (e) => {
     const pop = document.getElementById('appearance-popover');
     const btn = document.getElementById('btn-appearance');
-    if (!pop || !pop.classList.contains('open')) return;
-    if (!pop.contains(e.target) && !btn.contains(e.target)) {
+    if (pop && pop.classList.contains('open') && !pop.contains(e.target) && !btn.contains(e.target)) {
       closeAppearancePopover();
+    }
+    const sortPop = document.getElementById('library-sort-popover');
+    const sortBtn = document.getElementById('btn-library-sort');
+    if (sortPop && sortPop.classList.contains('open') && !sortPop.contains(e.target) && !sortBtn.contains(e.target)) {
+      closeLibrarySortPopover();
     }
   });
 }
@@ -1970,6 +2078,75 @@ async function switchMode(mode) {
  * 3. 書庫管理功能
  */
 let librarySearchQuery = '';
+let librarySortBy = 'lastOpenedAt'; // 'lastOpenedAt' | 'createdAt' | 'updatedAt' | 'title'
+let librarySortDir = 'desc'; // 'desc' | 'asc'
+
+function toggleLibrarySortPopover(e) {
+  if (e) e.stopPropagation();
+  const pop = document.getElementById('library-sort-popover');
+  const btn = document.getElementById('btn-library-sort');
+  if (!pop || !btn) return;
+  const isOpen = pop.classList.toggle('open');
+  btn.classList.toggle('active', isOpen);
+}
+
+function closeLibrarySortPopover() {
+  const pop = document.getElementById('library-sort-popover');
+  const btn = document.getElementById('btn-library-sort');
+  if (pop) pop.classList.remove('open');
+  if (btn) btn.classList.remove('active');
+}
+
+function syncLibrarySortUI() {
+  document.querySelectorAll('#library-sort-popover .sort-menu-item[data-sort]').forEach(el => {
+    el.classList.toggle('active', el.dataset.sort === librarySortBy);
+  });
+  const lbl = document.getElementById('sort-dir-label');
+  const ico = document.getElementById('sort-dir-ico');
+  const sortBtn = document.getElementById('btn-library-sort');
+  const isTitle = librarySortBy === 'title';
+  const dirText = isTitle
+    ? (librarySortDir === 'asc' ? 'A → Z' : 'Z → A')
+    : (librarySortDir === 'desc' ? '新到舊' : '舊到新');
+  if (lbl) lbl.textContent = '順序：' + dirText;
+  if (sortBtn) {
+    const names = { lastOpenedAt: '最近開啟', createdAt: '新增日期', updatedAt: '最後編輯', title: '書名排列' };
+    sortBtn.title = `排列方式：${names[librarySortBy] || '最近開啟'} (${dirText})`;
+  }
+  if (ico) {
+    ico.innerHTML = librarySortDir === 'desc'
+      ? '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>'
+      : '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>';
+  }
+}
+
+function handleLibrarySortChange(val) {
+  librarySortBy = val;
+  librarySortDir = (val === 'title') ? 'asc' : 'desc';
+  safeStorageSet('epub_studio_lib_sort', librarySortBy);
+  safeStorageSet('epub_studio_lib_sort_dir', librarySortDir);
+  syncLibrarySortUI();
+  closeLibrarySortPopover();
+  renderLibraryView();
+}
+
+function toggleLibrarySortDir() {
+  librarySortDir = librarySortDir === 'desc' ? 'asc' : 'desc';
+  safeStorageSet('epub_studio_lib_sort_dir', librarySortDir);
+  syncLibrarySortUI();
+  renderLibraryView();
+}
+
+function getBookSortTimestamp(book, field) {
+  if (field === 'lastOpenedAt') return book.lastOpenedAt || book.updatedAt || book.createdAt || 0;
+  if (field === 'createdAt') {
+    if (book.createdAt) return book.createdAt;
+    const m = String(book.id || '').match(/^book-(\d{10,})/);
+    if (m) return parseInt(m[1], 10);
+    return book.updatedAt || 0;
+  }
+  return book.updatedAt || book.createdAt || 0;
+}
 
 function handleLibrarySearch(val) {
   librarySearchQuery = String(val || '').trim();
@@ -1990,21 +2167,29 @@ function clearLibrarySearch() {
 async function renderLibraryView() {
   const allBooks = await dbGetAllBooks();
   const q = librarySearchQuery.toLowerCase();
-  const books = q
+  const filtered = q
     ? allBooks.filter(b => {
         const inTitle = (b.title || '').toLowerCase().includes(q);
         const inAuthor = (b.author || '').toLowerCase().includes(q);
         const inChaps = Array.isArray(b.chapters) && b.chapters.some(c => (c.title || '').toLowerCase().includes(q));
         return inTitle || inAuthor || inChaps;
       })
-    : allBooks;
+    : allBooks.slice();
+
+  const books = filtered.sort((a, b) => {
+    const dir = librarySortDir === 'asc' ? 1 : -1;
+    if (librarySortBy === 'title') {
+      return dir * (a.title || '').localeCompare(b.title || '', 'zh-Hant');
+    }
+    return dir * (getBookSortTimestamp(a, librarySortBy) - getBookSortTimestamp(b, librarySortBy));
+  });
 
   const grid = document.getElementById('book-grid');
   const stats = document.getElementById('library-stats');
   if (q) {
-    stats.textContent = `找到 ${books.length} / ${allBooks.length} 本符合「${librarySearchQuery}」的書籍`;
+    stats.textContent = `找到 ${books.length} / ${allBooks.length} 本書籍`;
   } else {
-    stats.textContent = `本機書庫共有 ${allBooks.length} 本電子書（離線儲存於瀏覽器 IndexedDB）`;
+    stats.textContent = `${allBooks.length} 本書籍 · 本機離線儲存`;
   }
   grid.innerHTML = '';
 
@@ -2026,8 +2211,11 @@ async function renderLibraryView() {
     const card = document.createElement('div');
     card.className = 'book-card' + (isCurrent ? ' current-book' : '');
 
-    const dateStr = b.updatedAt
-      ? new Date(b.updatedAt).toLocaleDateString('zh-HK', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    const activeDateField = (librarySortBy === 'createdAt' || librarySortBy === 'lastOpenedAt') ? librarySortBy : 'updatedAt';
+    const activeDateLabel = activeDateField === 'lastOpenedAt' ? '開啟' : (activeDateField === 'createdAt' ? '新增' : '更新');
+    const activeTs = getBookSortTimestamp(b, activeDateField);
+    const dateStr = activeTs
+      ? new Date(activeTs).toLocaleDateString('zh-HK', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
       : '';
 
     const prog = b.readingProgress;
@@ -2047,7 +2235,7 @@ async function renderLibraryView() {
       <div class="card-body">
         <div class="card-title" title="${escapeHtml(b.title)}">${escapeHtml(b.title || '未命名電子書')}</div>
         <div class="card-meta">${escapeHtml(b.author || '未知作者')} · ${b.chapters?.length || 0} 章${escapeHtml(progText)}</div>
-        <div class="card-meta" style="font-size:11px;">更新：${dateStr}</div>
+        <div class="card-meta" style="font-size:11px;">${activeDateLabel}：${dateStr}</div>
       </div>
       <div class="card-footer">
         <button class="btn btn-sm btn-primary" style="flex:1; justify-content:center;" onclick="selectBookById('${b.id}', 'read')" title="開始閱讀">
@@ -2090,6 +2278,14 @@ function openBookFromLibrary(book, targetMode = 'read') {
     }
   }
 
+  if (targetMode !== 'library') {
+    book.lastOpenedAt = Date.now();
+    if (!book.createdAt) {
+      const m = String(book.id || '').match(/^book-(\d{10,})/);
+      book.createdAt = m ? parseInt(m[1], 10) : (book.updatedAt || book.lastOpenedAt);
+    }
+    dbSaveBook(book, false).catch(() => {});
+  }
   bookData = book;
   safeStorageSet('epub_studio_active_id', book.id);
 
@@ -2124,6 +2320,8 @@ async function createNewBook() {
     title: '未命名新書',
     author: '離線作者',
     cover: null,
+    createdAt: Date.now(),
+    lastOpenedAt: Date.now(),
     updatedAt: Date.now(),
     readingProgress: { chapterIdx: 0, page: 0 },
     chapters: [
@@ -3109,6 +3307,8 @@ async function parseEpubFile(file) {
     cover: extractedCover,
     chapters: newChapters,
     readingProgress: { chapterIdx: extractedCover ? -1 : 0, page: 0 },
+    createdAt: Date.now(),
+    lastOpenedAt: Date.now(),
     updatedAt: Date.now()
   };
 }
