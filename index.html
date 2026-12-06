@@ -175,15 +175,14 @@
     max-width: 1120px;
     margin: 0 auto;
   }
-  .library-header {
+  .library-top-bar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
   }
-  .library-title { min-width: 0; }
-  .library-title h2 { font-size: 18px; font-weight: 700; line-height: 1.25; }
+  .library-title { min-width: 0; margin-right: auto; }
+  .library-title h2 { font-size: 19px; font-weight: 700; line-height: 1.25; }
   .library-title p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
   .library-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
@@ -969,8 +968,29 @@
     align-items: center;
     gap: 8px;
     flex-wrap: nowrap;
-    margin-bottom: 16px;
     position: relative;
+    flex-shrink: 0;
+  }
+  @media (min-width: 720px) {
+    .library-toolbar .search-input-box {
+      width: 240px;
+      flex: none;
+    }
+  }
+  @media (max-width: 719px) {
+    .library-top-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "title actions"
+        "toolbar toolbar";
+      gap: 12px 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .library-title { grid-area: title; margin-right: 0; }
+    .library-actions { grid-area: actions; }
+    .library-toolbar { grid-area: toolbar; width: 100%; }
   }
   .library-sort-wrap {
     position: relative;
@@ -1357,49 +1377,49 @@
 <!-- 離線本機書庫視圖 -->
 <div id="library-view">
   <div class="library-container">
-    <div class="library-header">
+    <div class="library-top-bar">
       <div class="library-title">
         <h2>我的書庫</h2>
         <p id="library-stats">本機離線儲存</p>
       </div>
+      <div class="library-toolbar">
+        <div class="search-input-box">
+          <svg class="ico search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="library-search-input" placeholder="搜尋書名、作者、章節..." oninput="handleLibrarySearch(this.value)">
+          <button class="search-clear-btn" id="library-search-clear" onclick="clearLibrarySearch()" title="清除搜尋">✕</button>
+        </div>
+        <div class="library-sort-wrap">
+          <button class="sort-icon-btn" id="btn-library-sort" onclick="toggleLibrarySortPopover(event)" title="排列方式">
+            <svg class="ico" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+          </button>
+          <div class="sort-popover" id="library-sort-popover">
+            <button class="sort-menu-item" data-sort="lastOpenedAt" onclick="handleLibrarySortChange('lastOpenedAt')">
+              <span>最近開啟</span>
+              <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button class="sort-menu-item" data-sort="createdAt" onclick="handleLibrarySortChange('createdAt')">
+              <span>新增日期</span>
+              <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button class="sort-menu-item" data-sort="updatedAt" onclick="handleLibrarySortChange('updatedAt')">
+              <span>最後編輯</span>
+              <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button class="sort-menu-item" data-sort="title" onclick="handleLibrarySortChange('title')">
+              <span>書名排列</span>
+              <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <div class="sort-menu-divider"></div>
+            <button class="sort-menu-item" id="btn-sort-dir" onclick="toggleLibrarySortDir()">
+              <span id="sort-dir-label">順序：新到舊</span>
+              <svg class="ico" id="sort-dir-ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
       <div class="library-actions">
         <button class="btn btn-sm" onclick="document.getElementById('epub-upload').click()">匯入</button>
         <button class="btn btn-sm btn-primary" onclick="createNewBook()">+ 新建</button>
-      </div>
-    </div>
-    <div class="library-toolbar">
-      <div class="search-input-box">
-        <svg class="ico search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="library-search-input" placeholder="搜尋書名、作者、章節..." oninput="handleLibrarySearch(this.value)">
-        <button class="search-clear-btn" id="library-search-clear" onclick="clearLibrarySearch()" title="清除搜尋">✕</button>
-      </div>
-      <div class="library-sort-wrap">
-        <button class="sort-icon-btn" id="btn-library-sort" onclick="toggleLibrarySortPopover(event)" title="排列方式">
-          <svg class="ico" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
-        </button>
-        <div class="sort-popover" id="library-sort-popover">
-          <button class="sort-menu-item" data-sort="lastOpenedAt" onclick="handleLibrarySortChange('lastOpenedAt')">
-            <span>最近開啟</span>
-            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-          </button>
-          <button class="sort-menu-item" data-sort="createdAt" onclick="handleLibrarySortChange('createdAt')">
-            <span>新增日期</span>
-            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-          </button>
-          <button class="sort-menu-item" data-sort="updatedAt" onclick="handleLibrarySortChange('updatedAt')">
-            <span>最後編輯</span>
-            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-          </button>
-          <button class="sort-menu-item" data-sort="title" onclick="handleLibrarySortChange('title')">
-            <span>書名排列</span>
-            <svg class="ico sort-menu-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-          </button>
-          <div class="sort-menu-divider"></div>
-          <button class="sort-menu-item" id="btn-sort-dir" onclick="toggleLibrarySortDir()">
-            <span id="sort-dir-label">順序：新到舊</span>
-            <svg class="ico" id="sort-dir-ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-          </button>
-        </div>
       </div>
     </div>
     <div class="book-grid" id="book-grid"></div>
